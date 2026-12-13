@@ -36,6 +36,11 @@ module "aggregator" {
   honeypot_stream_arn = module.honeypot_table.stream_arn
   aggregator_zip_path = var.aggregator_zip_path
 
+  # Paused 2026-12-12: the sensor is gone (docs/RESUME_HERE.md §1), so these
+  # schedules only recomputed zeros, at ~$3.70/month of DynamoDB reads.
+  # Set true again if collection ever resumes.
+  live_refresh_enabled = false
+
   tags = local.common_tags
 }
 
