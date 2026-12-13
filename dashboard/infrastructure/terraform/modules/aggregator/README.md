@@ -10,6 +10,8 @@ Phase 3 of the dashboard build. Provisions the aggregator Lambda + DynamoDB Stre
 - `aws_sqs_queue.dlq` — `dram-soc-aggregator-dlq` (separate from Phase 2's ingest DLQ)
 - `aws_lambda_event_source_mapping.streams` — DynamoDB Streams → aggregator. BatchSize=100, MaxBatchingWindow=10s, ParallelizationFactor=1, BisectBatchOnFunctionError=true, MaxRetries=3, OnFailure → DLQ.
 - `aws_cloudwatch_event_rule.rank_rebuild` — `rate(1 minute)` → invoke aggregator with `{"action": "rank_rebuild"}`
+- `aws_cloudwatch_event_rule.today_summary` — `rate(5 minutes)` → invoke aggregator with `{"action": "today_summary"}`
+- Both schedules above follow `live_refresh_enabled` (default `true`; `false` sets them `DISABLED`). The dev environment sets it `false` since 2026-12-12 because no new data arrives.
 - `aws_cloudwatch_event_rule.daily_summary` — `cron(5 0 * * ? *)` → invoke aggregator with `{"action": "daily_summary"}`
 - 5 CloudWatch alarms — errors, throttles, p95 duration, iterator-age, DLQ depth
 
