@@ -166,13 +166,15 @@ resource "aws_lambda_event_source_mapping" "streams" {
 }
 
 ###############################################################################
-# EventBridge — rank rebuild every minute.
+# EventBridge — rank rebuild every minute (paused when live_refresh_enabled
+# is false).
 ###############################################################################
 
 resource "aws_cloudwatch_event_rule" "rank_rebuild" {
   name                = "${var.name_prefix}-rank-rebuild"
   description         = "Trigger aggregator rank rebuild every 60 seconds (PROJECT_PLAN.md §4)"
   schedule_expression = "rate(1 minute)"
+  state               = var.live_refresh_enabled ? "ENABLED" : "DISABLED"
   tags                = var.tags
 }
 
@@ -236,6 +238,7 @@ resource "aws_cloudwatch_event_rule" "today_summary" {
   name                = "${var.name_prefix}-today-summary"
   description         = "Refresh today's SUMMARY#DAY rollup every 5 min so dashboard counters are near-real-time"
   schedule_expression = "rate(5 minutes)"
+  state               = var.live_refresh_enabled ? "ENABLED" : "DISABLED"
   tags                = var.tags
 }
 

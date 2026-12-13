@@ -24,6 +24,12 @@ variable "aggregator_zip_path" {
   type        = string
 }
 
+variable "live_refresh_enabled" {
+  description = "Run the every-minute rank rebuild and the 5-minute today summary. Turn off while no honeypot data arrives: with nothing new to count, the rank rebuild still issues ~1,300 DynamoDB queries a minute (~$3.70/month in on-demand reads) to recompute zeros. The daily summary and the stream path are unaffected."
+  type        = bool
+  default     = true
+}
+
 variable "tags" {
   description = "Tags applied to all created resources."
   type        = map(string)
