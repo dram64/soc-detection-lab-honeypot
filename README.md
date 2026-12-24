@@ -1,8 +1,8 @@
 # SOC Detection Lab — Honeypot Visualizer Dashboard
 
-**Live dashboard:** https://dashboard.dram-soc.org · **Portfolio:** https://dram-soc.org · **Partner project:** [Diamond IQ](https://diamond-iq.dram-soc.org) ([repo](https://github.com/dram64/diamond-iq))
+**Dashboard (completed run):** https://dashboard.dram-soc.org · **Portfolio:** https://dram-soc.org · **Partner project:** [Diamond IQ](https://diamond-iq.dram-soc.org) ([repo](https://github.com/dram64/diamond-iq))
 
-A serverless AWS-native pipeline that ingested live SSH attacker telemetry from a Cowrie honeypot over a 14-day collection run (May 6–21, 2026), correlated the captured sessions to their real source IPs through a reverse-tunnel architecture, enriched with GeoIP, and renders the result on a React dashboard. **The edge sensor has since been decommissioned; the AWS pipeline and dashboard remain live**, now presenting the completed run as a permanent record.
+A serverless AWS-native pipeline that ingested live SSH attacker telemetry from a Cowrie honeypot over a 14-day collection run (May 6–21, 2026), correlated the captured sessions to their real source IPs through a reverse-tunnel architecture, enriched with GeoIP, and renders the result on a React dashboard. **The edge sensor has since been decommissioned; the AWS pipeline is still deployed but idle.** The dashboard presents the completed run as a permanent record, using final figures built into the page rather than live API queries.
 
 **Phase 2 (September 2026): offline detection & analysis.** After the run ended, the archived dataset was replayed into a local Elasticsearch + Kibana stack. The repo's Sigma rules were deployed as Kibana detection rules against it, and the resulting alerts were triaged into analyst write-ups. This was an after-the-fact analysis of the archived data; **no SIEM was running during collection.** See [Phase 2](#phase-2--offline-detection--analysis-of-the-archived-run).
 
@@ -147,8 +147,8 @@ End-to-end correlation has been verified against real attacker traffic:
 | Edge proxy / WAF | Cloudflare proxied DNS (per ADR-007 — no AWS WAF) |
 | GeoIP enrichment | MaxMind GeoLite2 Country + ASN (Lambda layer) |
 | IaC | Terraform (modular, separate state for human-managed credentials per ADR-011) |
-| Frontend | React 18 + Vite + TypeScript + TanStack Query + Tailwind + Recharts (per ADR-004) |
-| CI/CD | GitHub Actions: pytest (262 dashboard tests + 66 Phase 2 tests), ruff lint+format, terraform validate matrix, tflint, terraform-plan-on-PR, OIDC apply on workflow_dispatch, gitleaks, tfsec, Sigma validate + convert |
+| Frontend | React 18 + Vite + TypeScript + Tailwind, static build with hand-built charts (started from ADR-004) |
+| CI/CD | GitHub Actions: pytest (262 dashboard tests + 75 Phase 2 tests), ruff lint+format, terraform validate matrix, tflint, terraform-plan-on-PR, OIDC apply on workflow_dispatch, gitleaks, tfsec, Sigma validate + convert |
 | Detection & analysis (Phase 2, local, offline replay of the archived run) | Elasticsearch + Kibana 9.5.4 (docker-compose, loopback-only); Python replay loader (offline HAProxy↔Cowrie IP attribution, ECS mapping, ADR-005/009 enforced); 8 Sigma rules → ES\|QL detection rules via pySigma with ATT&CK mappings; 4 Kibana dashboards |
 
 ## Architecture decision records
@@ -177,7 +177,7 @@ Seven workflows in [.github/workflows/](.github/workflows/):
 - **`dashboard-frontend-deploy.yml`** — Auto-fires on `dashboard/web/**` changes pushed to main. Vite build, S3 sync (with `--delete`), CloudFront invalidation. The API endpoint is resolved at deploy time via `aws apigatewayv2 get-apis --query "Items[?Name=='dram-soc-api'].ApiEndpoint"` rather than hardcoded — survives API-recreation events.
 - **`security-scan.yml`** — gitleaks (secret scanning) + tfsec (IaC) + yamllint + shellcheck. Runs on every PR + push to main, no path filter.
 - **`sigma-validate.yml`**: `sigma check` on all 11 Sigma rules (8 deployable + 3 not deployed), then converts the 8 deployable rules to ES|QL through the Cowrie→ECS pipeline (pinned sigma-cli/pySigma versions).
-- **`detection-ci.yml`**: Phase 2 tooling (`elastic/soc_elastic`): ruff lint + format check, and pytest (66 tests) with a 90% coverage gate.
+- **`detection-ci.yml`**: Phase 2 tooling (`elastic/soc_elastic`): ruff lint + format check, and pytest (75 tests) with a 90% coverage gate.
 
 ## Repository layout
 

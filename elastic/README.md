@@ -17,7 +17,7 @@ the results.
 | [`kibana/kibana.yml`](kibana/kibana.yml) | Kibana config (encryption keys from env, telemetry off, UTC display, alert cap) |
 | [`.env.example`](.env.example) | Template for the gitignored `.env` (passwords, encryption key) |
 | [`soc_elastic/`](soc_elastic/) | Python package: archive reader, offline IP attribution, ECS transform, bulk loader, Sigma→Kibana rule conversion and deploy, alert export |
-| [`tests/`](tests/) | pytest suite (66 tests, 99% line coverage; CI gate 90%) |
+| [`tests/`](tests/) | pytest suite (75 tests, 99% line coverage; CI gate 90%) |
 | [`detection-rules/`](detection-rules/) | The exact Detection Engine payloads that were deployed (one JSON per rule) |
 | [`kibana/saved_objects/phase2_dashboards.ndjson`](kibana/saved_objects/phase2_dashboards.ndjson) | 4 dashboards + 2 data views, exported from Kibana |
 | [`evidence/`](evidence/) | Ingest report, replay results, all 4,905 alerts (trimmed NDJSON), per-rule summary, screenshots |
