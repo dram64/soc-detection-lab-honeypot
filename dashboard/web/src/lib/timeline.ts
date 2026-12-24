@@ -94,7 +94,26 @@ export function sparks() {
   return { total, land, from, group, seed, crowd };
 }
 
-/** Where the globe should face each hour: a smoothed average of where attacks come from. */
+/** How long a spark is in the air, in hours of the recording. */
+export const FLIGHT = 14;
+/** Playback starts here, before the first spark lifts off, so the globe can turn first. */
+export const INTRO = START - FLIGHT;
+/** The opening turn is over by this hour, when the first attack leaves. */
+export const TURNED = INTRO + 10;
+
+/** How squarely a view shows a place: 1 in the middle, 0 at the edge, negative behind. */
+export function inView([lon, lat]: [number, number], country: number): number {
+  const [a, b] = [toSphere([lon, lat]), COUNTRY_POINTS[country]!];
+  return a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+}
+
+/** Attacks in the air at an hour, per country. */
+export const airborne = (hour: number) => byCountry(hour, hour + FLIGHT);
+
+/**
+ * Where the globe faces each hour: a smoothed average of where attacks come from. Playback
+ * opens on the opposite side of the world and turns before the first attack leaves.
+ */
 export function facing(sigma = 15): [lon: number, lat: number][] {
   const sum: Vec3[] = Array.from({ length: HOURS }, () => [0, 0, 0]);
   for (const [h, c, , n] of ROWS) {
@@ -115,7 +134,9 @@ export function facing(sigma = 15): [lon: number, lat: number][] {
     while (last - lon > 180) lon += 360;
     last = lon;
     const lat = (Math.atan2(v[1], Math.hypot(v[0], v[2])) * 180) / Math.PI;
-    return [lon, Math.max(-12, Math.min(26, lat * 0.6))];
+    const t = Math.max(0, Math.min(1, (h - INTRO) / (TURNED - INTRO)));
+    const away = 180 * (1 - t * t * (3 - 2 * t));
+    return [lon + away, Math.max(-12, Math.min(26, lat * 0.6))];
   });
 }
 

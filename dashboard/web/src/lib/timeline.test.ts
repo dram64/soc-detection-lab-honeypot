@@ -4,6 +4,7 @@ import { mapLonLat } from '../data/map';
 import { run } from '../data/run';
 import raw from '../data/timeline.json';
 import {
+  airborne,
   arrivedBy,
   bars,
   byCountry,
@@ -11,12 +12,16 @@ import {
   COUNTRIES,
   END,
   facing,
+  FLIGHT,
   HOURS,
+  INTRO,
+  inView,
   PEAK,
   ROWS,
   sparks,
   START,
   toSphere,
+  TURNED,
 } from './timeline';
 
 const sum = (rows: typeof ROWS) => rows.reduce((n, r) => n + r[3], 0);
@@ -87,7 +92,30 @@ describe('geometry', () => {
 
   it('turns the globe smoothly', () => {
     const f = facing();
-    for (let h = 1; h < f.length; h++) expect(Math.abs(f[h]![0] - f[h - 1]![0])).toBeLessThan(15);
+    for (let h = TURNED + 1; h < f.length; h++)
+      expect(Math.abs(f[h]![0] - f[h - 1]![0])).toBeLessThan(6);
+  });
+
+  it('faces the side most attacks are leaving from', () => {
+    const f = facing();
+    let [all, shown, hidden] = [0, 0, 0];
+    for (let h = START; h < END - 8; h++) {
+      const counts = airborne(h);
+      const n = counts.reduce((a, b) => a + b, 0);
+      const seen = counts.reduce((a, b, c) => a + (inView(f[h]!, c) > 0.2 ? b : 0), 0);
+      all += n;
+      shown += seen;
+      if (seen < n / 2) hidden++;
+    }
+    expect(shown / all).toBeGreaterThan(0.9);
+    // One burst from the US on May 12 and 13 leaves from behind.
+    expect(hidden).toBeLessThanOrEqual(3);
+  });
+
+  it('opens on the far side of the world and turns before the first attack leaves', () => {
+    const f = facing();
+    expect(f[INTRO]![0] - f[START]![0]).toBeGreaterThan(150);
+    expect(byCountry(0, TURNED + FLIGHT).every((n) => n === 0)).toBe(true);
   });
 
   it('formats hours as dates', () => expect(clock(207.4)).toBe('May 14, 15:00'));

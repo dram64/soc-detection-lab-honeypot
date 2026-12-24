@@ -31,6 +31,7 @@ import {
   COUNTRY_POINTS,
   END,
   facing,
+  FLIGHT,
   HOURS,
   random,
   ROWS,
@@ -57,8 +58,6 @@ export interface GlobeScene {
   dispose(): void;
 }
 
-/** How long a spark is in the air, in hours of the recording. */
-const FLIGHT = 14;
 const TRAIL = 30;
 const FOV = 24;
 
@@ -366,6 +365,8 @@ export async function createScene(
           gl_Position = vec4(q, facing > 0.0 ? -0.99 : 0.9998, 1.0);
           vHead = 1.0 - back;
           vA = pow(vHead, 1.6) * smoothstep(0.0, 0.08, t) * smoothstep(1.0, 0.94, t) * (0.5 + 0.5 * aSeed.y);
+          // The few that leave from behind the globe stay faint.
+          vA *= mix(0.15, 1.0, smoothstep(-0.05, 0.15, facing));
           // Dim big bursts, or hundreds of overlapping sparks turn white.
           vA *= mix(1.0, 0.16, smoothstep(20.0, 900.0, aCrowd));
           vHead *= 1.0 - 0.6 * smoothstep(20.0, 300.0, aCrowd);
@@ -383,7 +384,8 @@ export async function createScene(
     }),
   );
   flying.frustumCulled = false;
-  scene.add(flying);
+  // Part of the globe, so sparks leave from their country as it turns.
+  globe.add(flying);
 
   // --- The chart the sparks land on.
   const quad = new Float32Array([0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 1, 0]);

@@ -3,12 +3,25 @@ import { GROUPS, MOMENTS } from '../data/content';
 import { NAMED_GROUPS, run } from '../data/run';
 import type { Box, GlobeScene, Label } from '../globe/scene';
 import { num } from '../lib/format';
-import { arrivedBy, bars, byCountry, clock, COUNTRIES, END, HOURS, START } from '../lib/timeline';
+import {
+  arrivedBy,
+  bars,
+  byCountry,
+  clock,
+  COUNTRIES,
+  END,
+  HOURS,
+  INTRO,
+  START,
+  TURNED,
+} from '../lib/timeline';
 import { Swatch } from './ui';
 
 const { totals, alerts, countries } = run;
 /** Hours of the recording shown per second. */
 const SPEED = 7.5;
+/** Slower during the opening turn, which takes about 3 seconds. */
+const INTRO_SPEED = 3.4;
 const DAYS = Array.from({ length: 16 }, (_, i) => i);
 const LEGEND = [...NAMED_GROUPS, 'other', 'unattributed'] as const;
 
@@ -62,12 +75,13 @@ export function Hero({ jump }: { jump: { hour: number } | null }) {
   const draw = useCallback(() => {
     if (!scene.current) return;
     setLabels(scene.current.draw(hour.current, drift.current));
-    setShown(hour.current);
+    // The clock waits at the first hour during the opening turn.
+    setShown(Math.max(START, hour.current));
   }, []);
   const seek = useCallback(
     (h: number) => {
       hour.current = h;
-      setShown(h);
+      setShown(Math.max(START, h));
       draw();
     },
     [draw],
@@ -102,7 +116,7 @@ export function Hero({ jump }: { jump: { hour: number } | null }) {
       if (gone) return built.dispose();
       made = built;
       scene.current = built;
-      if (!calm()) hour.current = START;
+      if (!calm()) hour.current = INTRO;
       layout();
       watch?.observe(stage.current!);
       setStatus('ready');
@@ -133,7 +147,8 @@ export function Hero({ jump }: { jump: { hour: number } | null }) {
       const dt = last ? Math.min(0.1, (now - last) / 1000) : 0;
       last = now;
       if (visible) {
-        hour.current = Math.min(END, hour.current + dt * SPEED);
+        const speed = hour.current < TURNED ? INTRO_SPEED : SPEED;
+        hour.current = Math.min(END, hour.current + dt * speed);
         draw();
         if (hour.current >= END) return setPlaying(false);
       }
@@ -154,7 +169,7 @@ export function Hero({ jump }: { jump: { hour: number } | null }) {
 
   const done = shown >= END;
   const toggle = () => {
-    if (!playing && hour.current >= END) seek(START);
+    if (!playing && hour.current >= END) seek(INTRO);
     setPlaying(!playing);
   };
   const moment = MOMENTS.find((m) => shown >= m.from && shown < m.to);
