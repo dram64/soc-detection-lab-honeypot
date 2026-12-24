@@ -44,9 +44,9 @@ describe('Dashboard route', () => {
     expect(
       screen.getByText('Cowrie SSH honeypot · 14-day collection run · May 6–21, 2026'),
     ).toBeInTheDocument();
-    expect(screen.getByText('[ ONLINE ]')).toBeInTheDocument();
+    expect(screen.getByText('[ Run complete ]')).toBeInTheDocument();
     // Version is sliced to 7-char short-SHA convention.
-    expect(screen.getByText('test-sh')).toBeInTheDocument();
+    expect(screen.getByText('API online · test-sh')).toBeInTheDocument();
     expect(screen.getByText('Total events')).toBeInTheDocument();
     expect(screen.getByText('Top usernames')).toBeInTheDocument();
     expect(screen.getByText('Top passwords')).toBeInTheDocument();

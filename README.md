@@ -1,8 +1,8 @@
 # SOC Detection Lab — Honeypot Visualizer Dashboard
 
-**Live dashboard:** https://dashboard.dram-soc.org · **Portfolio:** https://dram-soc.org · **Partner project:** [Diamond IQ](https://diamond-iq.dram-soc.org) ([repo](https://github.com/dram64/diamond-iq))
+**Dashboard (completed run):** https://dashboard.dram-soc.org · **Portfolio:** https://dram-soc.org · **Partner project:** [Diamond IQ](https://diamond-iq.dram-soc.org) ([repo](https://github.com/dram64/diamond-iq))
 
-A serverless AWS-native pipeline that ingested live SSH attacker telemetry from a Cowrie honeypot over a 14-day collection run (May 6–21, 2026), correlated the captured sessions to their real source IPs through a reverse-tunnel architecture, enriched with GeoIP, and renders the result on a React dashboard. **The edge sensor has since been decommissioned; the AWS pipeline and dashboard remain live**, now presenting the completed run as a permanent record.
+A serverless AWS-native pipeline that ingested live SSH attacker telemetry from a Cowrie honeypot over a 14-day collection run (May 6–21, 2026), correlated the captured sessions to their real source IPs through a reverse-tunnel architecture, enriched with GeoIP, and renders the result on a React dashboard. **The edge sensor has since been decommissioned; the AWS pipeline is still deployed but idle.** The dashboard presents the completed run as a permanent record, using final figures built into the page rather than live API queries.
 
 **Phase 2 (September 2026): offline detection & analysis.** After the run ended, the archived dataset was replayed into a local Elasticsearch + Kibana stack. The repo's Sigma rules were deployed as Kibana detection rules against it, and the resulting alerts were triaged into analyst write-ups. This was an after-the-fact analysis of the archived data; **no SIEM was running during collection.** See [Phase 2](#phase-2--offline-detection--analysis-of-the-archived-run).
 
