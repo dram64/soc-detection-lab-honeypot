@@ -1,0 +1,1924 @@
+{
+ "totals": {
+  "events": 231930,
+  "sessions": 36440,
+  "logins": 36405,
+  "loginsAccepted": 16362,
+  "commands": 16180,
+  "ingressIps": 1322,
+  "sessionIps": 1287,
+  "attributedSessions": 34956
+ },
+ "days": [
+  {
+   "date": "2026-05-06",
+   "total": 2004,
+   "groups": {
+    "unattributed": 2004
+   }
+  },
+  {
+   "date": "2026-05-07",
+   "total": 2215,
+   "groups": {
+    "pfcloud": 7,
+    "unmanaged": 1378,
+    "redtail": 65,
+    "other": 756,
+    "unattributed": 9
+   }
+  },
+  {
+   "date": "2026-05-08",
+   "total": 1657,
+   "groups": {
+    "pfcloud": 7,
+    "unmanaged": 799,
+    "redtail": 20,
+    "other": 831
+   }
+  },
+  {
+   "date": "2026-05-09",
+   "total": 11387,
+   "groups": {
+    "pfcloud": 7545,
+    "unmanaged": 1193,
+    "other": 2303,
+    "unattributed": 346
+   }
+  },
+  {
+   "date": "2026-05-10",
+   "total": 6313,
+   "groups": {
+    "unmanaged": 947,
+    "redtail": 15,
+    "other": 5219,
+    "unattributed": 132
+   }
+  },
+  {
+   "date": "2026-05-11",
+   "total": 9904,
+   "groups": {
+    "pfcloud": 6983,
+    "unmanaged": 983,
+    "redtail": 35,
+    "other": 1033,
+    "unattributed": 870
+   }
+  },
+  {
+   "date": "2026-05-12",
+   "total": 9609,
+   "groups": {
+    "pfcloud": 3925,
+    "unmanaged": 1354,
+    "redtail": 30,
+    "other": 4226,
+    "unattributed": 74
+   }
+  },
+  {
+   "date": "2026-05-13",
+   "total": 6279,
+   "groups": {
+    "implant": 7,
+    "pfcloud": 7,
+    "unmanaged": 1161,
+    "other": 5050,
+    "unattributed": 54
+   }
+  },
+  {
+   "date": "2026-05-14",
+   "total": 33410,
+   "groups": {
+    "implant": 2351,
+    "validator": 19451,
+    "pfcloud": 7797,
+    "unmanaged": 710,
+    "redtail": 65,
+    "other": 2588,
+    "unattributed": 448
+   }
+  },
+  {
+   "date": "2026-05-15",
+   "total": 64997,
+   "groups": {
+    "implant": 7974,
+    "validator": 47461,
+    "pfcloud": 7,
+    "unmanaged": 1085,
+    "redtail": 50,
+    "other": 5164,
+    "unattributed": 3256
+   }
+  },
+  {
+   "date": "2026-05-16",
+   "total": 13901,
+   "groups": {
+    "implant": 7549,
+    "pfcloud": 3917,
+    "unmanaged": 764,
+    "redtail": 60,
+    "other": 1385,
+    "unattributed": 226
+   }
+  },
+  {
+   "date": "2026-05-17",
+   "total": 11245,
+   "groups": {
+    "implant": 6359,
+    "pfcloud": 70,
+    "unmanaged": 752,
+    "redtail": 83,
+    "other": 3891,
+    "unattributed": 90
+   }
+  },
+  {
+   "date": "2026-05-18",
+   "total": 26742,
+   "groups": {
+    "implant": 3902,
+    "pfcloud": 19611,
+    "unmanaged": 497,
+    "redtail": 15,
+    "other": 2425,
+    "unattributed": 292
+   }
+  },
+  {
+   "date": "2026-05-19",
+   "total": 8141,
+   "groups": {
+    "implant": 3450,
+    "pfcloud": 4,
+    "unmanaged": 883,
+    "redtail": 30,
+    "other": 3248,
+    "unattributed": 526
+   }
+  },
+  {
+   "date": "2026-05-20",
+   "total": 17645,
+   "groups": {
+    "implant": 5249,
+    "pfcloud": 7805,
+    "unmanaged": 752,
+    "redtail": 405,
+    "other": 3283,
+    "unattributed": 151
+   }
+  },
+  {
+   "date": "2026-05-21",
+   "total": 6481,
+   "groups": {
+    "implant": 5597,
+    "unmanaged": 168,
+    "other": 634,
+    "unattributed": 82
+   }
+  }
+ ],
+ "groups": [
+  {
+   "id": "implant",
+   "sessions": 5869,
+   "events": 42438,
+   "ips": 451,
+   "countries": 63,
+   "loginFailed": 2805,
+   "loginAccepted": 3005,
+   "commands": 3372,
+   "uploads": 0,
+   "first": "2026-05-13T20:34:35.936428Z",
+   "last": "2026-05-21T12:19:14.214146Z",
+   "networks": [
+    {
+     "value": "Tencent Building, Kejizhongyi Avenue",
+     "count": 1248,
+     "ips": 108
+    },
+    {
+     "value": "Microsoft Corporation",
+     "count": 512,
+     "ips": 18
+    },
+    {
+     "value": "Korea Telecom",
+     "count": 233,
+     "ips": 14
+    },
+    {
+     "value": "UCLOUD INFORMATION TECHNOLOGY HK LIMITED",
+     "count": 217,
+     "ips": 20
+    }
+   ],
+   "topCommands": [
+    {
+     "value": "cd ~; chattr -ia .ssh; lockr -ia .ssh",
+     "count": 1553
+    },
+    {
+     "value": "cd ~ && rm -rf .ssh && mkdir .ssh && echo \"ssh-rsa AAAAB3NzaC1y… mdrfckr\">>.ssh/authorized_keys && chmod -R go= ~/.ssh && cd ~",
+     "count": 1547
+    },
+    {
+     "value": "cat /proc/cpuinfo | grep model | grep name | wc -l",
+     "count": 16
+    },
+    {
+     "value": "cat /proc/cpuinfo | grep name | head -n 1 | awk '{print $4,$5,$6,$7,$8,$9;}'",
+     "count": 16
+    }
+   ],
+   "topUsernames": [
+    {
+     "value": "root",
+     "count": 3007
+    },
+    {
+     "value": "345gs5662d34",
+     "count": 1523
+    },
+    {
+     "value": "admin",
+     "count": 48
+    },
+    {
+     "value": "ubuntu",
+     "count": 45
+    },
+    {
+     "value": "linux",
+     "count": 34
+    }
+   ]
+  },
+  {
+   "id": "validator",
+   "sessions": 8369,
+   "events": 66912,
+   "ips": 2,
+   "countries": 2,
+   "loginFailed": 8,
+   "loginAccepted": 8358,
+   "commands": 8358,
+   "uploads": 0,
+   "first": "2026-05-14T15:14:23.944742Z",
+   "last": "2026-05-15T11:06:51.770726Z",
+   "networks": [
+    {
+     "value": "Uzbektelekom Joint Stock Company",
+     "count": 5937,
+     "ips": 1
+    },
+    {
+     "value": "MauritiusTelecom",
+     "count": 2432,
+     "ips": 1
+    }
+   ],
+   "topCommands": [
+    {
+     "value": "echo -e \"\\x6F\\x6B\"",
+     "count": 8358
+    }
+   ],
+   "topUsernames": [
+    {
+     "value": "root",
+     "count": 8359
+    },
+    {
+     "value": "coder",
+     "count": 1
+    },
+    {
+     "value": "default",
+     "count": 1
+    },
+    {
+     "value": "dmdba",
+     "count": 1
+    },
+    {
+     "value": "huawei",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "pfcloud",
+   "sessions": 10120,
+   "events": 57685,
+   "ips": 24,
+   "countries": 3,
+   "loginFailed": 7670,
+   "loginAccepted": 2404,
+   "commands": 2394,
+   "uploads": 0,
+   "first": "2026-05-07T19:15:30.453853Z",
+   "last": "2026-05-20T15:19:19.611956Z",
+   "networks": [
+    {
+     "value": "Pfcloud UG (haftungsbeschrankt)",
+     "count": 10120,
+     "ips": 24
+    }
+   ],
+   "topCommands": [
+    {
+     "value": "uname -s -v -n -r -m",
+     "count": 2387
+    },
+    {
+     "value": "uname -a ; echo 'vT'",
+     "count": 7
+    }
+   ],
+   "topUsernames": [
+    {
+     "value": "root",
+     "count": 2435
+    },
+    {
+     "value": "user",
+     "count": 269
+    },
+    {
+     "value": "admin",
+     "count": 228
+    },
+    {
+     "value": "ubuntu",
+     "count": 218
+    },
+    {
+     "value": "test",
+     "count": 148
+    }
+   ]
+  },
+  {
+   "id": "unmanaged",
+   "sessions": 2355,
+   "events": 13426,
+   "ips": 29,
+   "countries": 2,
+   "loginFailed": 4005,
+   "loginAccepted": 54,
+   "commands": 46,
+   "uploads": 0,
+   "first": "2026-05-07T09:03:14.360352Z",
+   "last": "2026-05-21T12:04:34.086775Z",
+   "networks": [
+    {
+     "value": "Unmanaged Ltd",
+     "count": 2355,
+     "ips": 29
+    }
+   ],
+   "topCommands": [
+    {
+     "value": "/bin/./uname -s -v -n -r -m",
+     "count": 44
+    },
+    {
+     "value": "echo -e \"\\x6F\\x6B\"",
+     "count": 2
+    }
+   ],
+   "topUsernames": [
+    {
+     "value": "admin",
+     "count": 1173
+    },
+    {
+     "value": "user",
+     "count": 1046
+    },
+    {
+     "value": "sol",
+     "count": 365
+    },
+    {
+     "value": "ubuntu",
+     "count": 328
+    },
+    {
+     "value": "solv",
+     "count": 189
+    }
+   ]
+  },
+  {
+   "id": "redtail",
+   "sessions": 113,
+   "events": 873,
+   "ips": 2,
+   "countries": 2,
+   "loginFailed": 75,
+   "loginAccepted": 38,
+   "commands": 30,
+   "uploads": 188,
+   "first": "2026-05-07T05:40:47.148999Z",
+   "last": "2026-05-20T19:07:47.814214Z",
+   "networks": [
+    {
+     "value": "Feo Prest SRL",
+     "count": 87,
+     "ips": 1
+    },
+    {
+     "value": "Omegatech LTD",
+     "count": 24,
+     "ips": 1
+    }
+   ],
+   "topCommands": [
+    {
+     "value": "chmod +x clean.sh; sh clean.sh; rm -rf clean.sh; chmod +x setup.sh; sh setup.sh; rm -rf setup.sh; mkdir -p ~/.ssh; chattr -ia ~/.ssh/authorized_keys; echo \"ssh-rsa AAAAB3NzaC1y… rsa-key-20230629\" > ~/.ssh/authorized_keys; chattr +ai ~/.ssh/authorized_keys; uname -a; echo -e \"\\x61\\x75\\x74\\x68\\x5F\\x6F\\x6B\\x0A\"",
+     "count": 24
+    },
+    {
+     "value": "chmod +x setup.sh; sh setup.sh; rm -rf setup.sh; mkdir -p ~/.ssh; chattr -ia ~/.ssh/authorized_keys; echo \"ssh-rsa AAAAB3NzaC1y… rsa-key-20230629\" > ~/.ssh/authorized_keys; chattr +ai ~/.ssh/authorized_keys; uname -a",
+     "count": 6
+    }
+   ],
+   "topUsernames": [
+    {
+     "value": "root",
+     "count": 38
+    },
+    {
+     "value": "bitrix",
+     "count": 3
+    },
+    {
+     "value": "debian",
+     "count": 3
+    },
+    {
+     "value": "app",
+     "count": 2
+    },
+    {
+     "value": "da",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "other",
+   "sessions": 8224,
+   "events": 42036,
+   "ips": 786,
+   "countries": 57,
+   "loginFailed": 4689,
+   "loginAccepted": 1875,
+   "commands": 1427,
+   "uploads": 12,
+   "first": "2026-05-07T05:12:01.532866Z",
+   "last": "2026-05-21T12:13:20.934526Z",
+   "networks": [
+    {
+     "value": "SkyPass Solutions Sp. z.o.o.",
+     "count": 683,
+     "ips": 2
+    },
+    {
+     "value": "DigitalOcean, LLC",
+     "count": 555,
+     "ips": 38
+    },
+    {
+     "value": "PT Industri Kreatif Digital",
+     "count": 462,
+     "ips": 1
+    },
+    {
+     "value": "Alibaba US Technology Co., Ltd.",
+     "count": 443,
+     "ips": 25
+    }
+   ],
+   "topCommands": [
+    {
+     "value": "uname -s -v -n -r -m",
+     "count": 838
+    },
+    {
+     "value": "uname -a",
+     "count": 475
+    },
+    {
+     "value": "uname -s -m",
+     "count": 21
+    },
+    {
+     "value": "/ip cloud print",
+     "count": 8
+    }
+   ],
+   "topUsernames": [
+    {
+     "value": "root",
+     "count": 1932
+    },
+    {
+     "value": "admin",
+     "count": 312
+    },
+    {
+     "value": "user",
+     "count": 154
+    },
+    {
+     "value": "test",
+     "count": 113
+    },
+    {
+     "value": "deploy",
+     "count": 89
+    }
+   ]
+  },
+  {
+   "id": "unattributed",
+   "sessions": 1390,
+   "events": 8560,
+   "ips": 0,
+   "countries": 0,
+   "loginFailed": 791,
+   "loginAccepted": 628,
+   "commands": 553,
+   "uploads": 0,
+   "first": "2026-05-06T20:38:16.699634Z",
+   "last": "2026-05-21T12:06:45.524740Z",
+   "networks": [],
+   "topCommands": [
+    {
+     "value": "echo -e \"\\x6F\\x6B\"",
+     "count": 359
+    },
+    {
+     "value": "uname -s -v -n -r -m",
+     "count": 185
+    },
+    {
+     "value": "uname -a",
+     "count": 7
+    },
+    {
+     "value": "/bin/./uname -s -v -n -r -m",
+     "count": 1
+    }
+   ],
+   "topUsernames": [
+    {
+     "value": "root",
+     "count": 633
+    },
+    {
+     "value": "admin",
+     "count": 95
+    },
+    {
+     "value": "user",
+     "count": 72
+    },
+    {
+     "value": "ubuntu",
+     "count": 27
+    },
+    {
+     "value": "deploy",
+     "count": 14
+    }
+   ]
+  }
+ ],
+ "countries": [
+  {
+   "code": "UZ",
+   "name": "Uzbekistan",
+   "sessions": 5937,
+   "ips": 1,
+   "busiestIp": 5937
+  },
+  {
+   "code": "NL",
+   "name": "Netherlands",
+   "sessions": 5669,
+   "ips": 41,
+   "busiestIp": 3335
+  },
+  {
+   "code": "DE",
+   "name": "Germany",
+   "sessions": 4022,
+   "ips": 69,
+   "busiestIp": 2002
+  },
+  {
+   "code": "MU",
+   "name": "Mauritius",
+   "sessions": 2438,
+   "ips": 3,
+   "busiestIp": 2432
+  },
+  {
+   "code": "RO",
+   "name": "Romania",
+   "sessions": 2355,
+   "ips": 30,
+   "busiestIp": 482
+  },
+  {
+   "code": "US",
+   "name": "United States",
+   "sessions": 2187,
+   "ips": 355,
+   "busiestIp": 379
+  },
+  {
+   "code": "BG",
+   "name": "Bulgaria",
+   "sessions": 2134,
+   "ips": 9,
+   "busiestIp": 1289
+  },
+  {
+   "code": "IN",
+   "name": "India",
+   "sessions": 1170,
+   "ips": 36,
+   "busiestIp": 381
+  },
+  {
+   "code": "SG",
+   "name": "Singapore",
+   "sessions": 1126,
+   "ips": 84,
+   "busiestIp": 271
+  },
+  {
+   "code": "ID",
+   "name": "Indonesia",
+   "sessions": 870,
+   "ips": 26,
+   "busiestIp": 462
+  },
+  {
+   "code": "VN",
+   "name": "Vietnam",
+   "sessions": 836,
+   "ips": 71,
+   "busiestIp": 248
+  },
+  {
+   "code": "HK",
+   "name": "Hong Kong",
+   "sessions": 798,
+   "ips": 59,
+   "busiestIp": 341
+  },
+  {
+   "code": "PL",
+   "name": "Poland",
+   "sessions": 683,
+   "ips": 2,
+   "busiestIp": 377
+  },
+  {
+   "code": "CN",
+   "name": "China",
+   "sessions": 650,
+   "ips": 102,
+   "busiestIp": 405
+  },
+  {
+   "code": "BR",
+   "name": "Brazil",
+   "sessions": 519,
+   "ips": 25,
+   "busiestIp": 225
+  },
+  {
+   "code": "KR",
+   "name": "South Korea",
+   "sessions": 386,
+   "ips": 30,
+   "busiestIp": 74
+  },
+  {
+   "code": "MN",
+   "name": "Mongolia",
+   "sessions": 338,
+   "ips": 1,
+   "busiestIp": 338
+  },
+  {
+   "code": "TW",
+   "name": "Taiwan",
+   "sessions": 329,
+   "ips": 8,
+   "busiestIp": 213
+  },
+  {
+   "code": "RU",
+   "name": "Russia",
+   "sessions": 243,
+   "ips": 32,
+   "busiestIp": 63
+  },
+  {
+   "code": "GB",
+   "name": "United Kingdom",
+   "sessions": 201,
+   "ips": 39,
+   "busiestIp": 72
+  },
+  {
+   "code": "BE",
+   "name": "Belgium",
+   "sessions": 198,
+   "ips": 31,
+   "busiestIp": 59
+  },
+  {
+   "code": "AE",
+   "name": "United Arab Emirates",
+   "sessions": 154,
+   "ips": 11,
+   "busiestIp": 78
+  },
+  {
+   "code": "ES",
+   "name": "Spain",
+   "sessions": 145,
+   "ips": 6,
+   "busiestIp": 70
+  },
+  {
+   "code": "FR",
+   "name": "France",
+   "sessions": 145,
+   "ips": 25,
+   "busiestIp": 37
+  },
+  {
+   "code": "CL",
+   "name": "Chile",
+   "sessions": 127,
+   "ips": 4,
+   "busiestIp": 79
+  },
+  {
+   "code": "AR",
+   "name": "Argentina",
+   "sessions": 117,
+   "ips": 4,
+   "busiestIp": 75
+  },
+  {
+   "code": "MX",
+   "name": "Mexico",
+   "sessions": 85,
+   "ips": 9,
+   "busiestIp": 61
+  },
+  {
+   "code": "SC",
+   "name": "Seychelles",
+   "sessions": 80,
+   "ips": 5,
+   "busiestIp": 38
+  },
+  {
+   "code": "TH",
+   "name": "Thailand",
+   "sessions": 72,
+   "ips": 5,
+   "busiestIp": 54
+  },
+  {
+   "code": "IE",
+   "name": "Ireland",
+   "sessions": 61,
+   "ips": 2,
+   "busiestIp": 54
+  },
+  {
+   "code": "MA",
+   "name": "Morocco",
+   "sessions": 60,
+   "ips": 3,
+   "busiestIp": 47
+  },
+  {
+   "code": "CO",
+   "name": "Colombia",
+   "sessions": 56,
+   "ips": 6,
+   "busiestIp": 33
+  },
+  {
+   "code": "LA",
+   "name": "Laos",
+   "sessions": 55,
+   "ips": 1,
+   "busiestIp": 55
+  },
+  {
+   "code": "BO",
+   "name": "Bolivia",
+   "sessions": 52,
+   "ips": 5,
+   "busiestIp": 36
+  },
+  {
+   "code": "GR",
+   "name": "Greece",
+   "sessions": 51,
+   "ips": 2,
+   "busiestIp": 26
+  },
+  {
+   "code": "SY",
+   "name": "Syria",
+   "sessions": 48,
+   "ips": 1,
+   "busiestIp": 48
+  },
+  {
+   "code": "IT",
+   "name": "Italy",
+   "sessions": 47,
+   "ips": 5,
+   "busiestIp": 37
+  },
+  {
+   "code": "PK",
+   "name": "Pakistan",
+   "sessions": 45,
+   "ips": 4,
+   "busiestIp": 36
+  },
+  {
+   "code": "JP",
+   "name": "Japan",
+   "sessions": 43,
+   "ips": 17,
+   "busiestIp": 6
+  },
+  {
+   "code": "CZ",
+   "name": "Czechia",
+   "sessions": 42,
+   "ips": 1,
+   "busiestIp": 42
+  },
+  {
+   "code": "BW",
+   "name": "Botswana",
+   "sessions": 41,
+   "ips": 1,
+   "busiestIp": 41
+  },
+  {
+   "code": "AU",
+   "name": "Australia",
+   "sessions": 33,
+   "ips": 3,
+   "busiestIp": 22
+  },
+  {
+   "code": "TR",
+   "name": "Türkiye",
+   "sessions": 31,
+   "ips": 8,
+   "busiestIp": 7
+  },
+  {
+   "code": "KZ",
+   "name": "Kazakhstan",
+   "sessions": 26,
+   "ips": 5,
+   "busiestIp": 14
+  },
+  {
+   "code": "CH",
+   "name": "Switzerland",
+   "sessions": 24,
+   "ips": 11,
+   "busiestIp": 3
+  },
+  {
+   "code": "SE",
+   "name": "Sweden",
+   "sessions": 23,
+   "ips": 11,
+   "busiestIp": 3
+  },
+  {
+   "code": "CA",
+   "name": "Canada",
+   "sessions": 22,
+   "ips": 10,
+   "busiestIp": 7
+  },
+  {
+   "code": "IR",
+   "name": "Iran",
+   "sessions": 14,
+   "ips": 2,
+   "busiestIp": 12
+  },
+  {
+   "code": "MY",
+   "name": "Malaysia",
+   "sessions": 14,
+   "ips": 6,
+   "busiestIp": 3
+  },
+  {
+   "code": "NG",
+   "name": "Nigeria",
+   "sessions": 14,
+   "ips": 5,
+   "busiestIp": 4
+  },
+  {
+   "code": "FI",
+   "name": "Finland",
+   "sessions": 13,
+   "ips": 3,
+   "busiestIp": 6
+  },
+  {
+   "code": "LV",
+   "name": "Latvia",
+   "sessions": 10,
+   "ips": 2,
+   "busiestIp": 7
+  },
+  {
+   "code": "AM",
+   "name": "Armenia",
+   "sessions": 9,
+   "ips": 2,
+   "busiestIp": 5
+  },
+  {
+   "code": "BD",
+   "name": "Bangladesh",
+   "sessions": 9,
+   "ips": 4,
+   "busiestIp": 3
+  },
+  {
+   "code": "PH",
+   "name": "Philippines",
+   "sessions": 9,
+   "ips": 3,
+   "busiestIp": 3
+  },
+  {
+   "code": "PE",
+   "name": "Peru",
+   "sessions": 8,
+   "ips": 3,
+   "busiestIp": 4
+  },
+  {
+   "code": "PT",
+   "name": "Portugal",
+   "sessions": 8,
+   "ips": 6,
+   "busiestIp": 3
+  },
+  {
+   "code": "PA",
+   "name": "Panama",
+   "sessions": 7,
+   "ips": 2,
+   "busiestIp": 4
+  },
+  {
+   "code": "EG",
+   "name": "Egypt",
+   "sessions": 6,
+   "ips": 3,
+   "busiestIp": 3
+  },
+  {
+   "code": "GH",
+   "name": "Ghana",
+   "sessions": 6,
+   "ips": 2,
+   "busiestIp": 3
+  },
+  {
+   "code": "MM",
+   "name": "Myanmar",
+   "sessions": 6,
+   "ips": 2,
+   "busiestIp": 3
+  },
+  {
+   "code": "KE",
+   "name": "Kenya",
+   "sessions": 5,
+   "ips": 3,
+   "busiestIp": 3
+  },
+  {
+   "code": "ZA",
+   "name": "South Africa",
+   "sessions": 4,
+   "ips": 2,
+   "busiestIp": 2
+  },
+  {
+   "code": "BY",
+   "name": "Belarus",
+   "sessions": 3,
+   "ips": 1,
+   "busiestIp": 3
+  },
+  {
+   "code": "CM",
+   "name": "Cameroon",
+   "sessions": 3,
+   "ips": 1,
+   "busiestIp": 3
+  },
+  {
+   "code": "DO",
+   "name": "Dominican Republic",
+   "sessions": 3,
+   "ips": 1,
+   "busiestIp": 3
+  },
+  {
+   "code": "DZ",
+   "name": "Algeria",
+   "sessions": 3,
+   "ips": 1,
+   "busiestIp": 3
+  },
+  {
+   "code": "EE",
+   "name": "Estonia",
+   "sessions": 3,
+   "ips": 1,
+   "busiestIp": 3
+  },
+  {
+   "code": "NO",
+   "name": "Norway",
+   "sessions": 3,
+   "ips": 1,
+   "busiestIp": 3
+  },
+  {
+   "code": "RW",
+   "name": "Rwanda",
+   "sessions": 3,
+   "ips": 1,
+   "busiestIp": 3
+  },
+  {
+   "code": "SN",
+   "name": "Senegal",
+   "sessions": 3,
+   "ips": 1,
+   "busiestIp": 3
+  },
+  {
+   "code": "VE",
+   "name": "Venezuela",
+   "sessions": 3,
+   "ips": 1,
+   "busiestIp": 3
+  },
+  {
+   "code": "ZM",
+   "name": "Zambia",
+   "sessions": 3,
+   "ips": 1,
+   "busiestIp": 3
+  },
+  {
+   "code": "EC",
+   "name": "Ecuador",
+   "sessions": 2,
+   "ips": 1,
+   "busiestIp": 2
+  },
+  {
+   "code": "FJ",
+   "name": "Fiji",
+   "sessions": 2,
+   "ips": 1,
+   "busiestIp": 2
+  },
+  {
+   "code": "ET",
+   "name": "Ethiopia",
+   "sessions": 1,
+   "ips": 1,
+   "busiestIp": 1
+  },
+  {
+   "code": "IL",
+   "name": "Israel",
+   "sessions": 1,
+   "ips": 1,
+   "busiestIp": 1
+  },
+  {
+   "code": "IS",
+   "name": "Iceland",
+   "sessions": 1,
+   "ips": 1,
+   "busiestIp": 1
+  },
+  {
+   "code": "LK",
+   "name": "Sri Lanka",
+   "sessions": 1,
+   "ips": 1,
+   "busiestIp": 1
+  },
+  {
+   "code": "TG",
+   "name": "Togo",
+   "sessions": 1,
+   "ips": 1,
+   "busiestIp": 1
+  }
+ ],
+ "usernames": [
+  {
+   "value": "root",
+   "count": 16458
+  },
+  {
+   "value": "admin",
+   "count": 1856
+  },
+  {
+   "value": "user",
+   "count": 1562
+  },
+  {
+   "value": "345gs5662d34",
+   "count": 1523
+  },
+  {
+   "value": "ubuntu",
+   "count": 694
+  },
+  {
+   "value": "sol",
+   "count": 380
+  },
+  {
+   "value": "test",
+   "count": 299
+  },
+  {
+   "value": "deploy",
+   "count": 263
+  },
+  {
+   "value": "user1",
+   "count": 210
+  },
+  {
+   "value": "solv",
+   "count": 193
+  }
+ ],
+ "passwords": {
+  "attempts": 36398,
+  "redacted": 28743,
+  "top": [
+   {
+    "value": "123456",
+    "count": 2299
+   },
+   {
+    "value": "1234",
+    "count": 298
+   },
+   {
+    "value": "admin",
+    "count": 278
+   },
+   {
+    "value": "password",
+    "count": 268
+   },
+   {
+    "value": "12345678",
+    "count": 219
+   },
+   {
+    "value": "12345",
+    "count": 150
+   },
+   {
+    "value": "ubuntu",
+    "count": 145
+   },
+   {
+    "value": "abc123",
+    "count": 118
+   },
+   {
+    "value": "123456789",
+    "count": 117
+   },
+   {
+    "value": "admin123",
+    "count": 98
+   }
+  ]
+ },
+ "commands": [
+  {
+   "value": "echo -e \"\\x6F\\x6B\"",
+   "count": 8722
+  },
+  {
+   "value": "uname -s -v -n -r -m",
+   "count": 3410
+  },
+  {
+   "value": "cd ~; chattr -ia .ssh; lockr -ia .ssh",
+   "count": 1556
+  },
+  {
+   "value": "cd ~ && rm -rf .ssh && mkdir .ssh && echo \"ssh-rsa AAAAB3NzaC1y… mdrfckr\">>.ssh/authorized_keys && chmod -R go= ~/.ssh && cd ~",
+   "count": 1547
+  },
+  {
+   "value": "uname -a",
+   "count": 498
+  },
+  {
+   "value": "/bin/./uname -s -v -n -r -m",
+   "count": 45
+  },
+  {
+   "value": "chmod +x clean.sh; sh clean.sh; rm -rf clean.sh; chmod +x setup.sh; sh setup.sh; rm -rf setup.sh; mkdir -p ~/.ssh; chattr -ia ~/.ssh/authorized_keys; echo \"ssh-rsa AAAAB3NzaC1y… rsa-key-20230629\" > ~/.ssh/authorized_keys; chattr +ai ~/.ssh/authorized_keys; uname -a; echo -e \"\\x61\\x75\\x74\\x68\\x5F\\x6F\\x6B\\x0A\"",
+   "count": 24
+  },
+  {
+   "value": "whoami",
+   "count": 22
+  }
+ ],
+ "alerts": {
+  "total": 4905,
+  "groups": {
+   "implant": 3269,
+   "validator": 8,
+   "pfcloud": 243,
+   "unmanaged": 490,
+   "redtail": 226,
+   "other": 667,
+   "unattributed": 2
+  },
+  "rules": [
+   {
+    "id": "bc1c826e-f397-48e2-8288-fe41a92f3d70",
+    "name": "SSH Authorized Keys Implant via Shell Command",
+    "severity": "high",
+    "attack": [
+     "T1098.004",
+     "T1222.002"
+    ],
+    "alerts": 1577,
+    "ips": 445,
+    "days": {
+     "2026-05-07": 4,
+     "2026-05-08": 1,
+     "2026-05-10": 1,
+     "2026-05-11": 2,
+     "2026-05-12": 2,
+     "2026-05-14": 94,
+     "2026-05-15": 269,
+     "2026-05-16": 297,
+     "2026-05-17": 240,
+     "2026-05-18": 141,
+     "2026-05-19": 142,
+     "2026-05-20": 195,
+     "2026-05-21": 189
+    },
+    "groups": {
+     "implant": 1547,
+     "redtail": 30
+    }
+   },
+   {
+    "id": "e235dc7b-3dbe-43c4-88c3-38e33a85b080",
+    "name": "Known Botnet Credential Marker Used Against SSH (345gs5662d34)",
+    "severity": "medium",
+    "attack": [
+     "T1110.001"
+    ],
+    "alerts": 1523,
+    "ips": 438,
+    "days": {
+     "2026-05-14": 90,
+     "2026-05-15": 256,
+     "2026-05-16": 285,
+     "2026-05-17": 232,
+     "2026-05-18": 138,
+     "2026-05-19": 140,
+     "2026-05-20": 193,
+     "2026-05-21": 189
+    },
+    "groups": {
+     "implant": 1523
+    }
+   },
+   {
+    "id": "a8f47e1c-9b22-4d3e-8c5a-2f9d8e1b6c47",
+    "name": "SSH Brute Force Attack",
+    "severity": "medium",
+    "attack": [
+     "T1110.001"
+    ],
+    "alerts": 1054,
+    "ips": 73,
+    "days": {
+     "2026-05-07": 17,
+     "2026-05-08": 43,
+     "2026-05-09": 63,
+     "2026-05-10": 70,
+     "2026-05-11": 46,
+     "2026-05-12": 96,
+     "2026-05-13": 85,
+     "2026-05-14": 73,
+     "2026-05-15": 96,
+     "2026-05-16": 41,
+     "2026-05-17": 83,
+     "2026-05-18": 117,
+     "2026-05-19": 75,
+     "2026-05-20": 118,
+     "2026-05-21": 31
+    },
+    "groups": {
+     "implant": 53,
+     "pfcloud": 140,
+     "unmanaged": 458,
+     "redtail": 5,
+     "other": 398
+    }
+   },
+   {
+    "id": "517341d6-4488-4f38-a08e-c5b24aa30496",
+    "name": "High-Rate Automated SSH Scanner From Single Source",
+    "severity": "low",
+    "attack": [
+     "T1595"
+    ],
+    "alerts": 219,
+    "ips": 130,
+    "days": {
+     "2026-05-07": 4,
+     "2026-05-08": 3,
+     "2026-05-09": 11,
+     "2026-05-10": 11,
+     "2026-05-11": 2,
+     "2026-05-12": 10,
+     "2026-05-13": 5,
+     "2026-05-14": 14,
+     "2026-05-15": 41,
+     "2026-05-16": 21,
+     "2026-05-17": 20,
+     "2026-05-18": 22,
+     "2026-05-19": 11,
+     "2026-05-20": 25,
+     "2026-05-21": 19
+    },
+    "groups": {
+     "implant": 111,
+     "validator": 8,
+     "pfcloud": 25,
+     "unmanaged": 24,
+     "redtail": 1,
+     "other": 50
+    }
+   },
+   {
+    "id": "365b73e5-7b21-43a9-ae6b-d69deab771a6",
+    "name": "Crypto-Miner Payload Uploaded to Honeypot (RedTail)",
+    "severity": "high",
+    "attack": [
+     "T1105",
+     "T1496.001"
+    ],
+    "alerts": 188,
+    "ips": 2,
+    "days": {
+     "2026-05-07": 24,
+     "2026-05-08": 6,
+     "2026-05-10": 6,
+     "2026-05-11": 12,
+     "2026-05-12": 12,
+     "2026-05-14": 24,
+     "2026-05-15": 18,
+     "2026-05-16": 24,
+     "2026-05-17": 32,
+     "2026-05-18": 6,
+     "2026-05-19": 12,
+     "2026-05-20": 12
+    },
+    "groups": {
+     "redtail": 188
+    }
+   },
+   {
+    "id": "b3e91f4d-7a55-4c1b-9e22-8f3d1e5a7b4c",
+    "name": "Credential Stuffing — Multiple Usernames from Single Source",
+    "severity": "high",
+    "attack": [
+     "T1110.004"
+    ],
+    "alerts": 168,
+    "ips": 30,
+    "days": {
+     "2026-05-07": 1,
+     "2026-05-09": 11,
+     "2026-05-10": 7,
+     "2026-05-11": 14,
+     "2026-05-12": 19,
+     "2026-05-13": 13,
+     "2026-05-14": 10,
+     "2026-05-15": 14,
+     "2026-05-16": 5,
+     "2026-05-17": 11,
+     "2026-05-18": 30,
+     "2026-05-19": 7,
+     "2026-05-20": 25,
+     "2026-05-21": 1
+    },
+    "groups": {
+     "implant": 1,
+     "pfcloud": 75,
+     "redtail": 2,
+     "other": 90
+    }
+   },
+   {
+    "id": "91f0e1bb-037a-4fdf-87e1-9f0a4747fa13",
+    "name": "SSH Port-Forward (direct-tcpip) Request Through Honeypot",
+    "severity": "medium",
+    "attack": [
+     "T1090"
+    ],
+    "alerts": 130,
+    "ips": 37,
+    "days": {
+     "2026-05-06": 2,
+     "2026-05-07": 2,
+     "2026-05-08": 4,
+     "2026-05-09": 5,
+     "2026-05-10": 5,
+     "2026-05-11": 5,
+     "2026-05-12": 7,
+     "2026-05-13": 12,
+     "2026-05-14": 10,
+     "2026-05-15": 9,
+     "2026-05-16": 12,
+     "2026-05-17": 15,
+     "2026-05-18": 10,
+     "2026-05-19": 17,
+     "2026-05-20": 13,
+     "2026-05-21": 2
+    },
+    "groups": {
+     "implant": 2,
+     "pfcloud": 3,
+     "unmanaged": 8,
+     "other": 115,
+     "unattributed": 2
+    }
+   },
+   {
+    "id": "b5eec7ec-aa02-4c81-aebc-bc11577761e7",
+    "name": "Crypto-Mining Host Reconnaissance Commands",
+    "severity": "medium",
+    "attack": [
+     "T1057",
+     "T1082"
+    ],
+    "alerts": 46,
+    "ips": 13,
+    "days": {
+     "2026-05-09": 2,
+     "2026-05-10": 2,
+     "2026-05-11": 2,
+     "2026-05-14": 2,
+     "2026-05-15": 10,
+     "2026-05-16": 12,
+     "2026-05-17": 12,
+     "2026-05-18": 2,
+     "2026-05-21": 2
+    },
+    "groups": {
+     "implant": 32,
+     "other": 14
+    }
+   }
+  ]
+ },
+ "replays": [
+  {
+   "key": "implant",
+   "session": "00e8e903862a",
+   "start": "2026-05-17T17:48:41.516539Z",
+   "ip": "86.180.86.34",
+   "org": "British Telecommunications PLC",
+   "country": "United Kingdom",
+   "steps": [
+    {
+     "ms": 0,
+     "kind": "connect",
+     "text": "86.180.86.34"
+    },
+    {
+     "ms": 20,
+     "kind": "client",
+     "text": "SSH-2.0-libssh_0.12.0"
+    },
+    {
+     "ms": 796,
+     "kind": "accepted",
+     "text": "root / test123456789"
+    },
+    {
+     "ms": 1160,
+     "kind": "command",
+     "text": "cd ~; chattr -ia .ssh; lockr -ia .ssh"
+    },
+    {
+     "ms": 1671,
+     "kind": "command",
+     "text": "cd ~ && rm -rf .ssh && mkdir .ssh && echo \"ssh-rsa AAAAB3NzaC1y… mdrfckr\">>.ssh/authorized_keys && chmod -R go= ~/.ssh && cd ~"
+    },
+    {
+     "ms": 1840,
+     "kind": "write",
+     "text": "/root/.ssh/authorized_keys"
+    },
+    {
+     "ms": 5134,
+     "kind": "closed",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "key": "takeover",
+   "session": "0a25cbecc891",
+   "start": "2026-05-17T02:28:27.549509Z",
+   "ip": "172.191.132.202",
+   "org": "Microsoft Corporation",
+   "country": "United States",
+   "steps": [
+    {
+     "ms": 0,
+     "kind": "connect",
+     "text": "172.191.132.202"
+    },
+    {
+     "ms": 349,
+     "kind": "client",
+     "text": "SSH-2.0-libssh_0.9.6"
+    },
+    {
+     "ms": 16683,
+     "kind": "accepted",
+     "text": "root / <filtered:len=8>"
+    },
+    {
+     "ms": 18528,
+     "kind": "command",
+     "text": "cd ~; chattr -ia .ssh; lockr -ia .ssh"
+    },
+    {
+     "ms": 20639,
+     "kind": "command",
+     "text": "cd ~ && rm -rf .ssh && mkdir .ssh && echo \"ssh-rsa AAAAB3NzaC1y… mdrfckr\">>.ssh/authorized_keys && chmod -R go= ~/.ssh && cd ~"
+    },
+    {
+     "ms": 20962,
+     "kind": "write",
+     "text": "/root/.ssh/authorized_keys"
+    },
+    {
+     "ms": 47912,
+     "kind": "command",
+     "text": "cat /proc/cpuinfo | grep name | wc -l"
+    },
+    {
+     "ms": 49519,
+     "kind": "command",
+     "text": "echo \"root:<redacted>\"|chpasswd|bash"
+    },
+    {
+     "ms": 50332,
+     "kind": "command",
+     "text": "rm -rf /tmp/secure.sh; rm -rf /tmp/auth.sh; pkill -9 secure.sh; pkill -9 auth.sh; echo > /etc/hosts.deny; pkill -9 sleep;"
+    },
+    {
+     "ms": 50500,
+     "kind": "write",
+     "text": "/etc/hosts.deny"
+    },
+    {
+     "ms": 50924,
+     "kind": "command",
+     "text": "cat /proc/cpuinfo | grep name | head -n 1 | awk '{print $4,$5,$6,$7,$8,$9;}'"
+    },
+    {
+     "ms": 53733,
+     "kind": "command",
+     "text": "free -m | grep Mem | awk '{print $2 ,$3, $4, $5, $6, $7}'"
+    },
+    {
+     "ms": 54410,
+     "kind": "command",
+     "text": "ls -lh $(which ls)"
+    },
+    {
+     "ms": 54411,
+     "kind": "command",
+     "text": "which ls"
+    },
+    {
+     "ms": 59947,
+     "kind": "command",
+     "text": "crontab -l"
+    },
+    {
+     "ms": 63362,
+     "kind": "command",
+     "text": "w"
+    },
+    {
+     "ms": 64974,
+     "kind": "command",
+     "text": "uname -m"
+    },
+    {
+     "ms": 68183,
+     "kind": "command",
+     "text": "cat /proc/cpuinfo | grep model | grep name | wc -l"
+    },
+    {
+     "ms": 68986,
+     "kind": "command",
+     "text": "top"
+    },
+    {
+     "ms": 72217,
+     "kind": "command",
+     "text": "uname"
+    },
+    {
+     "ms": 73329,
+     "kind": "command",
+     "text": "uname -a"
+    },
+    {
+     "ms": 74700,
+     "kind": "command",
+     "text": "whoami"
+    },
+    {
+     "ms": 79798,
+     "kind": "command",
+     "text": "lscpu | grep Model"
+    },
+    {
+     "ms": 82678,
+     "kind": "command",
+     "text": "df -h | head -n 2 | awk 'FNR == 2 {print $2;}'"
+    },
+    {
+     "ms": 84611,
+     "kind": "closed",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "key": "miner",
+   "session": "446af9f83595",
+   "start": "2026-05-07T05:40:47.148999Z",
+   "ip": "130.12.180.51",
+   "org": "Omegatech LTD",
+   "country": "Netherlands",
+   "steps": [
+    {
+     "ms": 0,
+     "kind": "connect",
+     "text": "130.12.180.51"
+    },
+    {
+     "ms": 17,
+     "kind": "client",
+     "text": "SSH-2.0-Go"
+    },
+    {
+     "ms": 709,
+     "kind": "accepted",
+     "text": "root / <filtered:len=1>"
+    },
+    {
+     "ms": 51534,
+     "kind": "command",
+     "text": "chmod +x clean.sh; sh clean.sh; rm -rf clean.sh; chmod +x setup.sh; sh setup.sh; rm -rf setup.sh; mkdir -p ~/.ssh; chattr -ia ~/.ssh/authorized_keys; echo \"ssh-rsa AAAAB3NzaC1y… rsa-key-20230629\" > ~/.ssh/authorized_keys; chattr +ai ~/.ssh/authorized_keys; uname -a; echo -e \"\\x61\\x75\\x74\\x68\\x5F\\x6F\\x6B\\x0A\""
+    },
+    {
+     "ms": 51707,
+     "kind": "write",
+     "text": "/root/.ssh/authorized_keys"
+    },
+    {
+     "ms": 51769,
+     "kind": "upload",
+     "text": "clean.sh  sha256 d46555af1173…"
+    },
+    {
+     "ms": 51772,
+     "kind": "upload",
+     "text": "redtail.arm7  sha256 3625d0688969…"
+    },
+    {
+     "ms": 51775,
+     "kind": "upload",
+     "text": "redtail.arm8  sha256 dbb7ebb960dc…"
+    },
+    {
+     "ms": 51779,
+     "kind": "upload",
+     "text": "redtail.i686  sha256 048e374baac3…"
+    },
+    {
+     "ms": 51782,
+     "kind": "upload",
+     "text": "redtail.x86_64  sha256 59c29436755b…"
+    },
+    {
+     "ms": 51783,
+     "kind": "upload",
+     "text": "setup.sh  sha256 783adb7ad6b1…"
+    },
+    {
+     "ms": 51784,
+     "kind": "closed",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "key": "validator",
+   "session": "3dcbc701b3e9",
+   "start": "2026-05-15T07:19:33.078793Z",
+   "ip": "93.188.83.96",
+   "org": "Uzbektelekom Joint Stock Company",
+   "country": "Uzbekistan",
+   "steps": [
+    {
+     "ms": 0,
+     "kind": "connect",
+     "text": "93.188.83.96"
+    },
+    {
+     "ms": 166,
+     "kind": "client",
+     "text": "SSH-2.0-Go"
+    },
+    {
+     "ms": 1226,
+     "kind": "accepted",
+     "text": "root / <filtered:len=8>"
+    },
+    {
+     "ms": 2042,
+     "kind": "command",
+     "text": "echo -e \"\\x6F\\x6B\""
+    },
+    {
+     "ms": 2316,
+     "kind": "closed",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "key": "bruteforce",
+   "session": "07693523b310",
+   "start": "2026-05-08T04:14:49.792864Z",
+   "ip": "193.46.255.86",
+   "org": "Unmanaged Ltd",
+   "country": "Romania",
+   "steps": [
+    {
+     "ms": 0,
+     "kind": "connect",
+     "text": "193.46.255.86"
+    },
+    {
+     "ms": 26,
+     "kind": "client",
+     "text": "SSH-2.0-libssh2_1.9.0"
+    },
+    {
+     "ms": 1198,
+     "kind": "failed",
+     "text": "admin / <filtered:len=8>"
+    },
+    {
+     "ms": 2433,
+     "kind": "failed",
+     "text": "admin / admin"
+    },
+    {
+     "ms": 3676,
+     "kind": "failed",
+     "text": "admin / abcd1234"
+    },
+    {
+     "ms": 4919,
+     "kind": "failed",
+     "text": "admin / password"
+    },
+    {
+     "ms": 6151,
+     "kind": "failed",
+     "text": "admin / Admin@123"
+    },
+    {
+     "ms": 7392,
+     "kind": "closed",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "key": "proxy",
+   "session": "c6b44a9c28f2",
+   "start": "2026-05-07T15:21:27.210375Z",
+   "ip": "45.148.10.121",
+   "org": "Techoff Srv Limited",
+   "country": "Netherlands",
+   "steps": [
+    {
+     "ms": 0,
+     "kind": "connect",
+     "text": "45.148.10.121"
+    },
+    {
+     "ms": 15,
+     "kind": "client",
+     "text": "SSH-2.0-Go"
+    },
+    {
+     "ms": 780,
+     "kind": "accepted",
+     "text": "root / admin"
+    },
+    {
+     "ms": 947,
+     "kind": "proxy",
+     "text": "141.101.90.1:3478"
+    },
+    {
+     "ms": 1338,
+     "kind": "closed",
+     "text": ""
+    }
+   ]
+  }
+ ]
+}

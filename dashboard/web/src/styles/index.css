@@ -1,49 +1,93 @@
-/* Bebas Neue for the display face. Self-host alternative if Google Fonts
-   becomes a CSP concern; for now the request is on cache for repeat visits. */
-@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-@layer base {
-  html,
-  body,
-  #root {
-    height: 100%;
+/* Group colors are the first five categorical slots of the validated palette,
+   in order, with a separate set of steps for the dark surface. */
+:root {
+  color-scheme: light;
+  --page: #ffffff;
+  --panel: #f4f6f9;
+  --ink: #1a1f2b;
+  --muted: #5a6372;
+  --line: #dde2ea;
+  --link: #2b6a99;
+  --mark: #257de0;
+  --g-implant: #257de0;
+  --g-validator: #f47230;
+  --g-pfcloud: #00b894;
+  --g-unmanaged: #f2a600;
+  --g-redtail: #ee7fac;
+  --g-other: #aab3c0;
+  --g-unattributed: #d3d9e1;
+  --land: #e3e8ee;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --page: #12151c;
+    --panel: #1b1f29;
+    --ink: #eceff4;
+    --muted: #a0a9b7;
+    --line: #2c323e;
+    --link: #8bbcdc;
+    --mark: #338ced;
+    --g-implant: #338ced;
+    --g-validator: #e76624;
+    --g-pfcloud: #00a888;
+    --g-unmanaged: #d28e05;
+    --g-redtail: #e24d8b;
+    --g-other: #687282;
+    --g-unattributed: #454d5b;
+    --land: #2a303b;
   }
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --page: #12151c;
+  --panel: #1b1f29;
+  --ink: #eceff4;
+  --muted: #a0a9b7;
+  --line: #2c323e;
+  --link: #8bbcdc;
+  --mark: #338ced;
+  --g-implant: #338ced;
+  --g-validator: #e76624;
+  --g-pfcloud: #00a888;
+  --g-unmanaged: #d28e05;
+  --g-redtail: #e24d8b;
+  --g-other: #687282;
+  --g-unattributed: #454d5b;
+  --land: #2a303b;
+}
 
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
+  }
   body {
-    @apply bg-bg text-fg antialiased;
-    font-family:
-      ui-sans-serif,
-      system-ui,
-      -apple-system,
-      'Segoe UI',
-      Roboto,
-      'Helvetica Neue',
-      Arial,
-      sans-serif;
+    @apply bg-page font-sans text-base text-ink antialiased;
+  }
+  a {
+    @apply text-link underline decoration-1 underline-offset-4 hover:decoration-2;
+  }
+  :focus-visible {
+    outline: 2px solid var(--mark);
+    outline-offset: 2px;
+  }
+  summary {
+    cursor: pointer;
   }
 }
 
-@layer utilities {
-  /* Horizontal scan-line overlay. Applied via ::before on Card/Counter so
-     it sits inside the chrome rather than blanketing the whole page. */
-  .scan-lines {
-    position: relative;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
-  .scan-lines::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background-image: repeating-linear-gradient(
-      to bottom,
-      transparent 0,
-      transparent 2px,
-      rgba(255, 255, 255, 0.04) 2px,
-      rgba(255, 255, 255, 0.04) 3px
-    );
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
   }
 }

@@ -1,50 +1,57 @@
 /**
- * Mapping from ISO 3166-1 alpha-2 (returned by the API) to ISO numeric
- * codes (used as `id` in world-atlas TopoJSON features).
- *
- * Coverage: every country in the synthetic generator's distribution plus
- * a wider safety margin of frequently-seen attacker-source nations. If a
- * country code arrives at the GeoMap that isn't in this table, the map
- * falls back to "uncoded" and the country renders in the neutral fill —
- * the data point is effectively dropped from the choropleth (logged, not
- * an error).
- *
- * Source: https://www.iso.org/iso-3166-country-codes.html
+ * ISO 3166-1 alpha-2 to numeric, for every country in run.json. The numeric
+ * code is the shape id in world-atlas. A test checks that none is missing.
  */
-
-export const ALPHA2_TO_NUMERIC: Record<string, string> = {
+export const NUMERIC: Record<string, string> = {
   AE: '784',
+  AM: '051',
   AR: '032',
   AU: '036',
-  AT: '040',
   BD: '050',
   BE: '056',
+  BG: '100',
+  BO: '068',
   BR: '076',
+  BW: '072',
+  BY: '112',
   CA: '124',
   CH: '756',
   CL: '152',
+  CM: '120',
   CN: '156',
   CO: '170',
   CZ: '203',
   DE: '276',
-  DK: '208',
+  DO: '214',
+  DZ: '012',
+  EC: '218',
+  EE: '233',
   EG: '818',
   ES: '724',
+  ET: '231',
   FI: '246',
+  FJ: '242',
   FR: '250',
   GB: '826',
+  GH: '288',
   GR: '300',
   HK: '344',
-  HU: '348',
   ID: '360',
   IE: '372',
   IL: '376',
   IN: '356',
   IR: '364',
+  IS: '352',
   IT: '380',
   JP: '392',
+  KE: '404',
   KR: '410',
   KZ: '398',
+  LA: '418',
+  LK: '144',
+  LV: '428',
+  MA: '504',
+  MM: '104',
   MN: '496',
   MU: '480',
   MX: '484',
@@ -52,7 +59,7 @@ export const ALPHA2_TO_NUMERIC: Record<string, string> = {
   NG: '566',
   NL: '528',
   NO: '578',
-  NZ: '554',
+  PA: '591',
   PE: '604',
   PH: '608',
   PK: '586',
@@ -60,95 +67,28 @@ export const ALPHA2_TO_NUMERIC: Record<string, string> = {
   PT: '620',
   RO: '642',
   RU: '643',
-  SA: '682',
+  RW: '646',
+  SC: '690',
   SE: '752',
   SG: '702',
+  SN: '686',
+  SY: '760',
+  TG: '768',
   TH: '764',
   TR: '792',
   TW: '158',
-  UA: '804',
   US: '840',
   UZ: '860',
   VE: '862',
   VN: '704',
   ZA: '710',
+  ZM: '894',
 };
 
-export const NUMERIC_TO_ALPHA2: Record<string, string> = Object.fromEntries(
-  Object.entries(ALPHA2_TO_NUMERIC).map(([alpha, numeric]) => [numeric, alpha]),
-);
-
-/**
- * Display name lookup for tooltips. Only countries we expect to see in
- * synthetic + likely-real data are here. Unknown alpha-2 codes fall back
- * to the code itself.
- */
-export const ALPHA2_TO_NAME: Record<string, string> = {
-  AE: 'United Arab Emirates',
-  AR: 'Argentina',
-  AU: 'Australia',
-  AT: 'Austria',
-  BD: 'Bangladesh',
-  BE: 'Belgium',
-  BR: 'Brazil',
-  CA: 'Canada',
-  CH: 'Switzerland',
-  CL: 'Chile',
-  CN: 'China',
-  CO: 'Colombia',
-  CZ: 'Czechia',
-  DE: 'Germany',
-  DK: 'Denmark',
-  EG: 'Egypt',
-  ES: 'Spain',
-  FI: 'Finland',
-  FR: 'France',
-  GB: 'United Kingdom',
-  GR: 'Greece',
-  HK: 'Hong Kong',
-  HU: 'Hungary',
-  ID: 'Indonesia',
-  IE: 'Ireland',
-  IL: 'Israel',
-  IN: 'India',
-  IR: 'Iran',
-  IT: 'Italy',
-  JP: 'Japan',
-  KR: 'South Korea',
-  KZ: 'Kazakhstan',
-  MN: 'Mongolia',
-  MU: 'Mauritius',
-  MX: 'Mexico',
-  MY: 'Malaysia',
-  NG: 'Nigeria',
-  NL: 'Netherlands',
-  NO: 'Norway',
-  NZ: 'New Zealand',
-  PE: 'Peru',
-  PH: 'Philippines',
-  PK: 'Pakistan',
-  PL: 'Poland',
-  PT: 'Portugal',
-  RO: 'Romania',
-  RU: 'Russia',
-  SA: 'Saudi Arabia',
-  SE: 'Sweden',
-  SG: 'Singapore',
-  TH: 'Thailand',
-  TR: 'Turkey',
-  TW: 'Taiwan',
-  UA: 'Ukraine',
-  US: 'United States',
-  UZ: 'Uzbekistan',
-  VE: 'Venezuela',
-  VN: 'Vietnam',
-  ZA: 'South Africa',
+/** [longitude, latitude] for places too small to have a shape in the 110m atlas. */
+export const DOTS: Record<string, [number, number]> = {
+  HK: [114.17, 22.32],
+  MU: [57.55, -20.35],
+  SC: [55.45, -4.62],
+  SG: [103.82, 1.35],
 };
-
-export function alpha2ToNumeric(code: string): string | undefined {
-  return ALPHA2_TO_NUMERIC[code.toUpperCase()];
-}
-
-export function alpha2ToName(code: string): string {
-  return ALPHA2_TO_NAME[code.toUpperCase()] ?? code;
-}
