@@ -165,22 +165,51 @@ def daily(sessions: Iterable[Session]) -> list[dict[str, Any]]:
     ]
 
 
+def hourly(sessions: Iterable[Session], first_day: str, days: int) -> dict[str, list[int]]:
+    """Sessions started in each UTC hour of the run, per group, as one flat list."""
+    day0 = datetime.fromisoformat(f"{first_day}T00:00:00+00:00")
+    out: dict[str, list[int]] = {}
+    for s in sessions:
+        hour = int((datetime.fromisoformat(s.start) - day0).total_seconds() // 3600)
+        out.setdefault(s.group, [0] * (days * 24))[hour] += 1
+    return {g: out[g] for g in GROUPS if g in out}
+
+
+def timeline(sessions: Iterable[Session], first_day: str) -> dict[str, Any]:
+    """Sessions per UTC hour, country and group, for the animated globe. Rows are
+    [hour, country index or -1, group index, sessions]; -1 means no known country."""
+    day0 = datetime.fromisoformat(f"{first_day}T00:00:00+00:00")
+    count: Counter[tuple[int, str, int]] = Counter()
+    for s in sessions:
+        hour = int((datetime.fromisoformat(s.start) - day0).total_seconds() // 3600)
+        count[hour, s.country or "", GROUPS.index(s.group)] += 1
+    codes = sorted({cc for _, cc, _ in count if cc})
+    index = {"": -1, **{cc: i for i, cc in enumerate(codes)}}
+    return {
+        "groups": list(GROUPS),
+        "countries": codes,
+        "rows": [[h, index[cc], g, n] for (h, cc, g), n in sorted(count.items())],
+    }
+
+
 def countries(sessions: Iterable[Session]) -> list[dict[str, Any]]:
     count: Counter[str] = Counter()
     names: dict[str, str] = {}
     ips: dict[str, Counter[str]] = defaultdict(Counter)
+    groups: dict[str, Counter[str]] = defaultdict(Counter)
     for s in sessions:
         if s.country and s.ip:
             count[s.country] += 1
             names[s.country] = s.country_name or s.country
             ips[s.country][s.ip] += 1
+            groups[s.country][s.group] += 1
     return [
         {
             "code": row["value"],
             "name": names[row["value"]],
             "sessions": row["count"],
             "ips": len(ips[row["value"]]),
-            "busiestIp": max(ips[row["value"]].values()),
+            "groups": {g: n for g in GROUPS if (n := groups[row["value"]][g])},
         }
         for row in _top(count, len(count))
     ]
@@ -304,6 +333,7 @@ def build(
     )
     actions: Counter[str] = sum((s.actions for s in sessions.values()), Counter())
     all_commands = Counter(public_command(c) for s in sessions.values() for c in s.commands)
+    days = daily(sessions.values())
     return {
         "totals": {
             "events": len(docs),
@@ -315,7 +345,9 @@ def build(
             "sessionIps": len({s.ip for s in sessions.values() if s.ip}),
             "attributedSessions": sum(1 for s in sessions.values() if s.ip),
         },
-        "days": daily(sessions.values()),
+        "days": days,
+        "hours": hourly(sessions.values(), days[0]["date"], len(days)),
+        "timeline": timeline(sessions.values(), days[0]["date"]),
         "groups": [group_profile(g, by_group[g]) for g in GROUPS if by_group[g]],
         "countries": countries(sessions.values()),
         "usernames": _top(Counter(u for s in sessions.values() for u in s.users), 10),
@@ -366,6 +398,12 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI glue
     alerts = [json.loads(x) for x in args.alerts.read_text("utf-8").splitlines() if x.strip()]
     data = build(docs, alerts, len(index.unique_client_ips()))
     args.out.parent.mkdir(parents=True, exist_ok=True)
+    # Kept apart and compact: it is only loaded for the globe.
+    args.out.with_name("timeline.json").write_text(
+        json.dumps(data.pop("timeline"), separators=(",", ":")) + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
     args.out.write_text(
         json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n"
     )

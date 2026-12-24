@@ -22,7 +22,7 @@ const STEPS: [string, string][] = [
     'Detect',
     'After the run, the full recording was loaded into Elastic, where the eight Sigma rules ran over it once.',
   ],
-  ['Publish', 'One tested script builds every number on this page from the recording.'],
+  ['Publish', 'One tested script builds this page’s data from the recording.'],
 ];
 
 const LIMITS = [
@@ -37,18 +37,21 @@ export function Method() {
     <Section
       id="method"
       title="How it was built, and what it can’t tell you"
-      lede="The sensor ran May 6–21, 2026 and has since been shut down. This page is the finished analysis, not a live feed."
+      visual={
+        <ol className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-5">
+          {STEPS.map(([name, text]) => (
+            <li key={name} className="border-t-2 border-ink pt-4">
+              <h3 className="font-display text-2xl font-extrabold">{name}</h3>
+              <p className="mt-3 leading-relaxed text-muted">{text}</p>
+            </li>
+          ))}
+        </ol>
+      }
     >
-      <ol className="grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-5">
-        {STEPS.map(([name, text], i) => (
-          <li key={name}>
-            <h3 className="font-display text-lg font-extrabold">
-              {i + 1}. {name}
-            </h3>
-            <p className="mt-2 text-sm leading-relaxed text-muted">{text}</p>
-          </li>
-        ))}
-      </ol>
+      <p className="max-w-3xl text-lg leading-relaxed">
+        The sensor ran May 6–21, 2026 and has since been shut down. This page is the finished
+        analysis, not a live feed.
+      </p>
       <h3 className="mt-14 font-display text-xl font-extrabold">Limits</h3>
       <ul className="mt-4 max-w-3xl list-disc space-y-2 pl-5 leading-relaxed">
         {LIMITS.map((l) => (
@@ -58,6 +61,11 @@ export function Method() {
       <p className="mt-10 flex flex-wrap gap-x-6 gap-y-2">
         <External href={REPO}>Code and full documentation</External>
         <a href="https://desiramirez.com">More about Desi Ramirez</a>
+      </p>
+      <p className="mt-6 text-sm text-muted">
+        Earth images:{' '}
+        <External href="https://www.solarsystemscope.com/textures/">Solar System Scope</External>,
+        resized, <External href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</External>.
       </p>
     </Section>
   );

@@ -30,6 +30,7 @@ The written analysis lives in `src/data/content.ts`. Its sources are the write-u
 | `npm run dev` | Local server with hot reload |
 | `npm test` | Unit tests, including checks that the data adds up and matches the published totals |
 | `npm run lint` | ESLint, no warnings allowed |
+| `npm run map` | Rebuild `src/data/map.json`, the dotted world map and country positions, if the list of countries changes |
 | `npm run build` | Type-check and build to `dist/` |
 
 A push to `main` that touches `dashboard/web/**` deploys through
@@ -38,9 +39,12 @@ A push to `main` that touches `dashboard/web/**` deploys through
 ## Layout
 
 ```
+scripts/          builds the dotted world map
 src/
-├── data/         run.json, its types, and the written analysis
+├── art/          Earth images (Solar System Scope, CC BY 4.0, resized)
+├── globe/        the WebGL scene behind the opening graphic, loaded after the page
+├── data/         run.json, timeline.json, map.json, their types, and the written analysis
 ├── components/   one file per page section, plus shared pieces in ui.tsx
-├── lib/          formatting, theme, country codes
+├── lib/          formatting, theme, timeline data for the globe
 └── styles/       theme colors for light and dark
 ```

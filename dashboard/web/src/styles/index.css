@@ -25,11 +25,11 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
     color-scheme: dark;
-    --page: #12151c;
-    --panel: #1b1f29;
+    --page: #090c14;
+    --panel: #131824;
     --ink: #eceff4;
     --muted: #a0a9b7;
-    --line: #2c323e;
+    --line: #262d3b;
     --link: #8bbcdc;
     --mark: #338ced;
     --g-implant: #338ced;
@@ -44,11 +44,11 @@
 }
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --page: #12151c;
-  --panel: #1b1f29;
+  --page: #090c14;
+  --panel: #131824;
   --ink: #eceff4;
   --muted: #a0a9b7;
-  --line: #2c323e;
+  --line: #262d3b;
   --link: #8bbcdc;
   --mark: #338ced;
   --g-implant: #338ced;
@@ -64,7 +64,13 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 4.5rem;
+    scroll-padding-top: 3.4rem;
+  }
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-stretch: 118%;
   }
   body {
     @apply bg-page font-sans text-base text-ink antialiased;
@@ -90,4 +96,54 @@
   *::after {
     transition: none !important;
   }
+}
+
+/* The globe is night in both themes, and so is the header above it. */
+.night {
+  --page: #04060c;
+  --panel: rgb(255 255 255 / 0.08);
+  --ink: #f2f5fa;
+  --muted: #a7b1c2;
+  --line: rgb(255 255 255 / 0.18);
+  --link: #f2f5fa;
+  --mark: #ffffff;
+  --g-implant: #3d9bff;
+  --g-validator: #ff7a2e;
+  --g-pfcloud: #17d3a5;
+  --g-unmanaged: #ffc23d;
+  --g-redtail: #ff5fa2;
+  --g-other: #8d9cb8;
+  --g-unattributed: #4c5870;
+  background: var(--page);
+  color: var(--ink);
+}
+
+/* The slider lies over the chart: its thumb is the line that marks the time. */
+.scrub {
+  appearance: none;
+  background: transparent;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.scrub::-webkit-slider-runnable-track {
+  height: 100%;
+}
+.scrub::-webkit-slider-thumb {
+  appearance: none;
+  width: 2px;
+  height: 100%;
+  background: linear-gradient(to top, #fff, rgb(255 255 255 / 0.25));
+  box-shadow: 0 0 14px 1px rgb(255 255 255 / 0.5);
+}
+.scrub::-moz-range-track {
+  height: 100%;
+  background: transparent;
+}
+.scrub::-moz-range-thumb {
+  width: 2px;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  background: #fff;
+  box-shadow: 0 0 14px 1px rgb(255 255 255 / 0.5);
 }

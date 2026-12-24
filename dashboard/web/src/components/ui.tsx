@@ -2,31 +2,30 @@ import type { ReactNode } from 'react';
 import type { GroupId } from '../data/run';
 import { num } from '../lib/format';
 
+/** Every section reads in the same order: title, picture, then explanation and detail. */
 export function Section({
   id,
   title,
-  lede,
+  visual,
   children,
 }: {
   id: string;
   title: string;
-  lede: ReactNode;
+  visual: ReactNode;
   children: ReactNode;
 }) {
   return (
-    <section
-      id={id}
-      aria-labelledby={`${id}-title`}
-      className="border-t border-line py-14 sm:py-20"
-    >
-      <h2
-        id={`${id}-title`}
-        className="max-w-3xl text-balance font-display text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl"
-      >
-        {title}
-      </h2>
-      <p className="mt-4 max-w-2xl leading-relaxed text-muted">{lede}</p>
-      <div className="mt-8 sm:mt-10">{children}</div>
+    <section id={id} aria-labelledby={`${id}-title`} className="border-t border-line">
+      <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
+        <h2
+          id={`${id}-title`}
+          className="max-w-4xl text-balance font-display text-3xl font-extrabold leading-tight tracking-tight sm:text-5xl sm:leading-[1.05]"
+        >
+          {title}
+        </h2>
+        <div className="mt-8 sm:mt-10">{visual}</div>
+        <div className="mt-10">{children}</div>
+      </div>
     </section>
   );
 }
@@ -39,11 +38,11 @@ export function External({ href, children }: { href: string; children: ReactNode
   );
 }
 
-export function Swatch({ group }: { group: GroupId }) {
+export function Swatch({ group, round = false }: { group: GroupId; round?: boolean }) {
   return (
     <span
       aria-hidden="true"
-      className="inline-block h-3 w-3 shrink-0 rounded-[3px]"
+      className={`inline-block h-3 w-3 shrink-0 ${round ? 'rounded-full' : 'rounded-[3px]'}`}
       style={{ background: `var(--g-${group})` }}
     />
   );

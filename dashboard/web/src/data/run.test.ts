@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import topology from 'world-atlas/countries-110m.json';
-import { DOTS, NUMERIC } from '../lib/country-codes';
 import { explain, GROUPS, REPLAYS, RULE_CONTENT, TACTICS } from './content';
+import { map } from './map';
 import { run } from './run';
 
 const sum = (ns: number[]) => ns.reduce((a, b) => a + b, 0);
@@ -27,6 +26,7 @@ describe('run.json', () => {
     );
     expect(sum(run.alerts.rules.map((r) => r.alerts))).toBe(run.alerts.total);
     expect(sum(Object.values(run.alerts.groups))).toBe(run.alerts.total);
+    for (const g of run.groups) expect(sum(run.hours[g.id])).toBe(g.sessions);
     for (const r of run.alerts.rules) expect(sum(Object.values(r.days))).toBe(r.alerts);
   });
 
@@ -35,15 +35,7 @@ describe('run.json', () => {
   });
 
   it('can place every country on the map', () => {
-    const shapes = new Set(
-      (
-        topology as unknown as { objects: { countries: { geometries: { id?: string }[] } } }
-      ).objects.countries.geometries.map((g) => String(g.id).padStart(3, '0')),
-    );
-    const missing = run.countries.filter(
-      ({ code }) => !shapes.has(NUMERIC[code] ?? '') && !DOTS[code],
-    );
-    expect(missing).toEqual([]);
+    expect(run.countries.filter(({ code }) => !map.centers[code])).toEqual([]);
   });
 });
 

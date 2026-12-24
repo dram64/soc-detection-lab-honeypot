@@ -168,7 +168,20 @@ def test_totals_and_countries() -> None:
     assert data["totals"]["ingressIps"] == 12
     assert data["totals"]["attributedSessions"] == 7
     uz = next(c for c in data["countries"] if c["code"] == "UZ")
-    assert uz == {"code": "UZ", "name": "Name UZ", "sessions": 1, "ips": 1, "busiestIp": 1}
+    assert uz == {
+        "code": "UZ",
+        "name": "Name UZ",
+        "sessions": 1,
+        "ips": 1,
+        "groups": {"validator": 1},
+    }
+
+
+def test_hours_place_each_session_start() -> None:
+    hours = built()["hours"]
+    assert all(len(h) == 48 for h in hours.values())
+    assert (hours["implant"][23], hours["implant"][25]) == (1, 2)
+    assert sum(sum(h) for h in hours.values()) == 9
 
 
 def test_only_dictionary_passwords_are_listed() -> None:
@@ -205,3 +218,13 @@ def test_commands_hide_passwords_and_shorten_keys() -> None:
     assert shown == 'echo "root:<redacted>"|chpasswd|bash'
     assert public_command(IMPLANT_CMD).startswith('echo "ssh-rsa AAAAB3NzaC1y… mdrfckr"')
     assert "yc2EAAAABJQ" not in json.dumps(built(), ensure_ascii=False)
+
+
+def test_timeline_counts_each_session_once_by_hour_country_and_group() -> None:
+    t = built()["timeline"]
+    assert t["countries"] == ["NL", "UZ"]
+    assert sum(row[3] for row in t["rows"]) == 9
+    group = t["groups"].index
+    assert [23, 0, group("implant"), 1] in t["rows"]
+    assert [25, 1, group("validator"), 1] in t["rows"]
+    assert [25, -1, group("unattributed"), 1] in t["rows"]

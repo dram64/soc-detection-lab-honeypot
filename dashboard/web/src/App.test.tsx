@@ -1,7 +1,6 @@
-import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from './App';
-import WorldMap from './components/WorldMap';
 
 beforeEach(() => {
   localStorage.clear();
@@ -12,7 +11,7 @@ afterEach(() => vi.useRealTimers());
 describe('page', () => {
   it('shows the headline totals and every section', () => {
     render(<App />);
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Five groups');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('14 days. 36,440 attacks.');
     expect(screen.getByText('231,930')).toBeInTheDocument();
     expect(screen.getAllByRole('region')).toHaveLength(7);
   });
@@ -33,22 +32,55 @@ describe('page', () => {
   });
 });
 
-describe('attackers', () => {
-  it('updates the profile when a group is chosen', () => {
+describe('opening graphic', () => {
+  it('falls back to a finished chart without WebGL', async () => {
     render(<App />);
-    fireEvent.click(screen.getByRole('button', { name: 'Cryptominer crew' }));
-    const profile = screen.getByTestId('group-profile');
-    expect(within(profile).getByText('226')).toBeInTheDocument();
-    expect(within(profile).getByRole('link')).toHaveAttribute(
+    expect(screen.getByRole('img', { name: /night side of Earth/ })).toBeInTheDocument();
+    expect(await screen.findByTestId('plain-chart')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /^(Pause|Play again)$/ })).toBeNull();
+  });
+
+  it('reads out the time and the story as the slider moves', async () => {
+    render(<App />);
+    await screen.findByTestId('plain-chart');
+    fireEvent.change(screen.getByRole('slider'), { target: { value: '222' } });
+    expect(screen.getByText('May 15, 06:00')).toBeInTheDocument();
+    expect(screen.getByText(/^Two computers test root passwords/)).toBeInTheDocument();
+  });
+
+  it('plays, pauses and names countries when the 3D scene loads', async () => {
+    const draw = vi.fn((hour: number) =>
+      hour ? [{ code: 'UZ', x: 10, y: 10, flip: hour > 200 }] : [],
+    );
+    vi.doMock('./globe/scene', () => ({
+      createScene: async () => ({ layout: vi.fn(), draw, dispose: vi.fn() }),
+    }));
+    vi.stubGlobal('matchMedia', () => ({ matches: false }));
+    const { unmount } = render(<App />);
+    fireEvent.click(await screen.findByRole('button', { name: 'Pause' }));
+    expect(screen.queryByRole('button', { name: 'Pause' })).toBeNull();
+    const before = draw.mock.calls.length;
+    fireEvent.click(screen.getAllByRole('button', { name: 'See it on the globe' })[0]!);
+    await waitFor(() => expect(draw.mock.calls.length).toBeGreaterThan(before + 2));
+    expect(screen.getByText(/^May 14, 1[89]:00/)).toBeInTheDocument();
+    unmount();
+    vi.unstubAllGlobals();
+    vi.doUnmock('./globe/scene');
+  });
+});
+
+describe('findings', () => {
+  it('explains each of the five groups with its numbers', () => {
+    render(<App />);
+    const redtail = screen.getByRole('article', {
+      name: 'The smallest group was the most dangerous',
+    });
+    expect(within(redtail).getByText('226')).toBeInTheDocument();
+    expect(within(redtail).getByRole('link')).toHaveAttribute(
       'href',
       expect.stringContaining('03-crypto-mining'),
     );
-  });
-
-  it('reads out a day on focus', () => {
-    render(<App />);
-    fireEvent.focus(screen.getByRole('button', { name: 'May 15: 64,997 events' }));
-    expect(screen.getByText(/47,461 from Credential checkers/)).toBeInTheDocument();
+    expect(screen.getAllByRole('article')).toHaveLength(5);
   });
 });
 
@@ -81,10 +113,11 @@ describe('origins', () => {
     expect(first()).toHaveTextContent('United States');
   });
 
-  it('draws a dot for places without a map shape', () => {
-    render(<WorldMap measure="ips" />);
-    for (const code of ['HK', 'MU', 'SC', 'SG']) {
-      expect(screen.getByTestId(`dot-${code}`)).toBeInTheDocument();
-    }
+  it('resizes the bubbles too', () => {
+    render(<App />);
+    const radius = () => Number(screen.getByTestId('bubble-US').getAttribute('r'));
+    const before = radius();
+    fireEvent.click(screen.getByRole('button', { name: 'Source IPs' }));
+    expect(radius()).toBeGreaterThan(before);
   });
 });

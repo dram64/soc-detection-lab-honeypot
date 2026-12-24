@@ -46,7 +46,7 @@ export interface Country {
   name: string;
   sessions: number;
   ips: number;
-  busiestIp: number;
+  groups: ByGroup;
 }
 export type StepKind =
   | 'connect'
@@ -86,6 +86,8 @@ export interface Run {
     number
   >;
   days: { date: string; total: number; groups: ByGroup }[];
+  /** Sessions started in each UTC hour from the first day, per group. */
+  hours: Record<GroupId, number[]>;
   groups: Group[];
   countries: Country[];
   usernames: Count[];

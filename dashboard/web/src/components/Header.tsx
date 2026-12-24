@@ -4,7 +4,7 @@ import { currentTheme, toggleTheme } from '../lib/theme';
 import { External } from './ui';
 
 const LINKS = [
-  ['attackers', 'Attackers'],
+  ['findings', 'Findings'],
   ['replay', 'Replays'],
   ['detections', 'Detections'],
   ['investigations', 'Investigations'],
@@ -15,14 +15,14 @@ const LINKS = [
 export function Header() {
   const [theme, setTheme] = useState(currentTheme);
   return (
-    <header className="sticky top-0 z-20 border-b border-line bg-page">
-      <div className="mx-auto flex h-14 max-w-6xl items-center gap-6 px-4 text-sm sm:px-6">
+    <header className="night sticky top-0 z-20">
+      <div className="mx-auto flex h-14 max-w-[96rem] items-center gap-6 px-4 text-sm sm:px-8">
         <a href="#top" className="font-display text-base font-extrabold text-ink no-underline">
           SOC Detection Lab
         </a>
         <nav aria-label="Sections" className="hidden gap-5 lg:flex">
           {LINKS.map(([id, label]) => (
-            <a key={id} href={`#${id}`} className="text-muted no-underline hover:text-ink">
+            <a key={id} href={`#${id}`} className="text-ink no-underline hover:underline">
               {label}
             </a>
           ))}
