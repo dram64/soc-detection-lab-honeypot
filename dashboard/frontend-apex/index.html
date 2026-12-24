@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Desi Ramirez — Networking, Cloud &amp; Security</title>
-<meta name="description" content="Desi Ramirez — software engineering graduate focused on networking, cloud and security. CCNA, AWS Certified Solutions Architect – Associate and CompTIA Security+ certified.">
+<title>Desi Ramirez — IT Support, Systems Administration &amp; Security</title>
+<meta name="description" content="Desi Ramirez — software engineering graduate with CompTIA Security+, Cisco CCNA, and AWS Solutions Architect certifications. Hands-on experience with Windows Server, Active Directory, and Cisco networking from a home lab, plus AWS, attack-data analysis, and detection rules from personal projects.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://desiramirez.com/">
-<meta property="og:title" content="Desi Ramirez — Networking, Cloud &amp; Security">
-<meta property="og:description" content="CCNA, AWS Solutions Architect – Associate and Security+ certified. Projects, experience and contact.">
+<meta property="og:title" content="Desi Ramirez — IT Support, Systems Administration &amp; Security">
+<meta property="og:description" content="CompTIA Security+, Cisco CCNA and AWS Solutions Architect – Associate certified. Projects, experience and contact.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a1f2b'/%3E%3Ctext x='32' y='42' font-family='Arial,Helvetica,sans-serif' font-size='27' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EDR%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -104,23 +104,25 @@
     box-shadow: 0 0.6rem 1.9rem -0.9rem rgba(15, 20, 30, 0.45);
   }
 
-  /* certification band. Official issuer artwork, unaltered, on white only
-     and never with a circle behind it; Security+ stays at least 60px wide
-     (CompTIA). The CCNA badge has a wide transparent margin around a short
+  /* certifications, a centered row under the brief. Official issuer
+     artwork, unaltered, on white only and never with a circle behind it;
+     Security+ stays at least 60px wide (CompTIA), which the 4rem floor
+     covers. The CCNA badge has a wide transparent margin around a short
      mark, so its box crops that margin and the three marks line up. */
   .certs {
-    --badge: clamp(5.25rem, 16vw, 14rem);
+    --badge: clamp(4rem, 9vw, 7.5rem);
     list-style: none;
     display: flex;
-    justify-content: space-evenly;
+    justify-content: center;
     align-items: flex-start;
-    margin: clamp(1.5rem, 3vw, 2.5rem) 0;
+    gap: clamp(1.5rem, 5vw, 4rem);
+    margin: clamp(1.5rem, 3vw, 2.25rem) 0 0;
   }
   .cert {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.9rem;
+    gap: 0.6rem;
   }
   .cert-badge {
     height: var(--badge);
@@ -144,7 +146,7 @@
 
   .brief {
     max-width: 46rem;
-    margin: 0 auto;
+    margin: clamp(1.25rem, 2.5vw, 2rem) auto 0;
     font-size: clamp(1.03rem, 1.4vw, 1.2rem);
     color: var(--muted);
     text-wrap: pretty;
@@ -152,7 +154,7 @@
   .brief strong { color: var(--text); font-weight: 600; }
   .nowrap { white-space: nowrap; }
   .location {
-    margin-top: 1rem;
+    margin-top: 1.5rem;
     font-family: var(--mono);
     font-size: 0.75rem;
     letter-spacing: 0.12em;
@@ -411,7 +413,7 @@
       <path d="M 0 0 L 10 5 L 0 10 z" fill="#7fb3d5"/>
     </marker>
   </defs>
-    <symbol id="diagram-soc" viewBox="0 0 880 320">
+    <symbol id="diagram-soc" viewBox="0 0 880 420">
 
 
               <!-- THREE TIERS -->
@@ -421,7 +423,7 @@
               <text x="280" y="28" font-family="JetBrains Mono, monospace" font-size="10" fill="#7fb3d5" letter-spacing="1.5">VPS &middot; INGRESS</text>
               <rect x="200" y="40" width="160" height="240" fill="none" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 4" rx="6"/>
 
-              <text x="510" y="28" font-family="JetBrains Mono, monospace" font-size="10" fill="#7fb3d5" letter-spacing="1.5">AWS PIPELINE</text>
+              <text x="510" y="28" font-family="JetBrains Mono, monospace" font-size="10" fill="#7fb3d5" letter-spacing="1.5">AWS PIPELINE &middot; TERRAFORM</text>
               <rect x="380" y="40" width="320" height="240" fill="none" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 4" rx="6"/>
 
               <text x="780" y="28" font-family="JetBrains Mono, monospace" font-size="10" fill="#7fb3d5" letter-spacing="1.5">VIEWER</text>
@@ -432,10 +434,10 @@
 
               <rect x="40" y="150" width="120" height="94" fill="#f4f8fc" stroke="#7fb3d5" stroke-width="1.5" rx="4"/>
               <text x="100" y="170" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#1a1f2b" text-anchor="middle">Raspberry Pi 5</text>
-              <text x="100" y="188" font-family="JetBrains Mono, monospace" font-size="10" fill="#7fb3d5" text-anchor="middle">k3s worker</text>
-              <text x="100" y="204" font-family="JetBrains Mono, monospace" font-size="10" fill="#7fb3d5" text-anchor="middle">cowrie pod</text>
+              <text x="100" y="188" font-family="JetBrains Mono, monospace" font-size="10" fill="#7fb3d5" text-anchor="middle">Cowrie</text>
+              <text x="100" y="204" font-family="JetBrains Mono, monospace" font-size="10" fill="#7fb3d5" text-anchor="middle">SSH honeypot</text>
               <text x="100" y="220" font-family="JetBrains Mono, monospace" font-size="9" fill="#6b7280" text-anchor="middle">fluent-bit</text>
-              <text x="100" y="234" font-family="JetBrains Mono, monospace" font-size="9" fill="#6b7280" text-anchor="middle">SSH honeypot</text>
+              <text x="100" y="234" font-family="JetBrains Mono, monospace" font-size="9" fill="#6b7280" text-anchor="middle">log shipper</text>
 
               <rect x="220" y="100" width="120" height="56" fill="#f4f8fc" stroke="#7fb3d5" stroke-width="1.5" rx="4"/>
               <text x="280" y="120" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#1a1f2b" text-anchor="middle">HAProxy</text>
@@ -451,7 +453,7 @@
 
               <line x1="160" y1="195" x2="216" y2="195" stroke="#7fb3d5" stroke-width="1.5" marker-end="url(#arch-arrow)"/>
               <line x1="340" y1="130" x2="396" y2="80" stroke="#7fb3d5" stroke-width="1.5" marker-end="url(#arch-arrow)"/>
-              <text x="378" y="115" font-family="JetBrains Mono, monospace" font-size="9" fill="#6b7280" text-anchor="middle">S3 put</text>
+              <text x="350" y="94" font-family="JetBrains Mono, monospace" font-size="9" fill="#6b7280" text-anchor="middle">S3 put</text>
 
               <rect x="400" y="60" width="100" height="40" fill="#eef2f6" stroke="#cbd5e1" rx="3"/>
               <text x="450" y="84" font-family="Inter, sans-serif" font-size="12" font-weight="500" fill="#1a1f2b" text-anchor="middle">S3</text>
@@ -487,8 +489,37 @@
               <text x="790" y="190" font-family="JetBrains Mono, monospace" font-size="9" fill="#6b7280" text-anchor="middle">React SPA</text>
 
               <text x="790" y="232" font-family="JetBrains Mono, monospace" font-size="10" fill="#6b7280" text-anchor="middle">dashboard.dram-soc.org</text>
+
+              <!-- CI + MONITORING -->
+              <text x="40" y="300" font-family="JetBrains Mono, monospace" font-size="10" fill="#7fb3d5" letter-spacing="1.5">CI &middot; MONITORING</text>
+              <rect x="20" y="308" width="340" height="104" fill="none" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 4" rx="6"/>
+              <rect x="40" y="320" width="300" height="38" fill="#eef2f6" stroke="#cbd5e1" rx="3"/>
+              <text x="190" y="336" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#1a1f2b" text-anchor="middle">GitHub Actions CI</text>
+              <text x="190" y="350" font-family="JetBrains Mono, monospace" font-size="9" fill="#6b7280" text-anchor="middle">262 pytest &middot; Sigma validate &middot; gitleaks &middot; tfsec</text>
+              <rect x="40" y="366" width="300" height="38" fill="#eef2f6" stroke="#cbd5e1" rx="3"/>
+              <text x="190" y="382" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#1a1f2b" text-anchor="middle">CloudWatch alarms &#8594; SNS</text>
+              <text x="190" y="396" font-family="JetBrains Mono, monospace" font-size="9" fill="#6b7280" text-anchor="middle">ingest errors &middot; edge heartbeats &middot; runbooks</text>
+
+              <!-- DETECTION: the archived run replayed into a local Elastic SIEM -->
+              <text x="400" y="300" font-family="JetBrains Mono, monospace" font-size="10" fill="#7fb3d5" letter-spacing="1.5">DETECTION &middot; OFFLINE REPLAY</text>
+              <rect x="380" y="308" width="480" height="104" fill="none" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 4" rx="6"/>
+              <path d="M400 94 H388 V360 H401" fill="none" stroke="#7fb3d5" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arch-arrow)"/>
+              <rect x="402" y="322" width="136" height="76" fill="#f4f8fc" stroke="#7fb3d5" stroke-width="1.5" rx="4"/>
+              <text x="470" y="342" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#1a1f2b" text-anchor="middle">Elastic SIEM</text>
+              <text x="470" y="358" font-family="JetBrains Mono, monospace" font-size="9" fill="#6b7280" text-anchor="middle">Elasticsearch + Kibana</text>
+              <text x="470" y="372" font-family="JetBrains Mono, monospace" font-size="9" fill="#6b7280" text-anchor="middle">Docker &middot; archived run</text>
+              <line x1="538" y1="360" x2="557" y2="360" stroke="#7fb3d5" stroke-width="1.2" marker-end="url(#arch-arrow)"/>
+              <rect x="560" y="322" width="136" height="76" fill="#eef2f6" stroke="#cbd5e1" rx="4"/>
+              <text x="628" y="342" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#1a1f2b" text-anchor="middle">8 Sigma rules</text>
+              <text x="628" y="358" font-family="JetBrains Mono, monospace" font-size="9" fill="#6b7280" text-anchor="middle">MITRE ATT&amp;CK</text>
+              <text x="628" y="372" font-family="JetBrains Mono, monospace" font-size="9" fill="#6b7280" text-anchor="middle">ES|QL in Kibana</text>
+              <line x1="696" y1="360" x2="715" y2="360" stroke="#7fb3d5" stroke-width="1.2" marker-end="url(#arch-arrow)"/>
+              <rect x="718" y="322" width="130" height="76" fill="#eef2f6" stroke="#cbd5e1" rx="4"/>
+              <text x="783" y="342" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#1a1f2b" text-anchor="middle">4,905 alerts</text>
+              <text x="783" y="358" font-family="JetBrains Mono, monospace" font-size="9" fill="#6b7280" text-anchor="middle">triaged into</text>
+              <text x="783" y="372" font-family="JetBrains Mono, monospace" font-size="9" fill="#6b7280" text-anchor="middle">4 investigations</text>
     </symbol>
-    <symbol id="diagram-showcase" viewBox="0 0 880 340">
+    <symbol id="diagram-showcase" viewBox="0 0 880 430">
       <!-- tiers -->
       <text x="110" y="28" font-family="JetBrains Mono, monospace" font-size="10" fill="#7fb3d5" letter-spacing="1.5" text-anchor="middle">EDGE</text>
       <rect x="20" y="40" width="180" height="290" fill="none" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 4" rx="6"/>
@@ -539,7 +570,7 @@
       <line x1="540" y1="162" x2="540" y2="178" stroke="#7fb3d5" stroke-width="1.2" marker-end="url(#arch-arrow)"/>
       <rect x="460" y="182" width="160" height="46" fill="#f4f8fc" stroke="#7fb3d5" stroke-width="1.5" rx="4"/>
       <text x="540" y="201" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#1a1f2b" text-anchor="middle">Lambda &#183; Node 20</text>
-      <text x="540" y="217" font-family="JetBrains Mono, monospace" font-size="9" fill="#6b7280" text-anchor="middle">X-Ray tracing</text>
+      <text x="540" y="217" font-family="JetBrains Mono, monospace" font-size="9" fill="#6b7280" text-anchor="middle">scoped IAM &#183; X-Ray</text>
       <line x1="510" y1="228" x2="499" y2="250" stroke="#7fb3d5" stroke-width="1.2" marker-end="url(#arch-arrow)"/>
       <line x1="570" y1="228" x2="581" y2="250" stroke="#7fb3d5" stroke-width="1.2" marker-end="url(#arch-arrow)"/>
       <rect x="460" y="254" width="74" height="44" fill="#eef2f6" stroke="#cbd5e1" rx="3"/>
@@ -566,70 +597,86 @@
       <text x="760" y="276" font-family="JetBrains Mono, monospace" font-size="9" fill="#6b7280" text-anchor="middle">Athena over CF logs</text>
       <text x="760" y="306" font-family="JetBrains Mono, monospace" font-size="9" fill="#6b7280" text-anchor="middle">status.json &#183; insights.json</text>
       <text x="760" y="320" font-family="JetBrains Mono, monospace" font-size="9" fill="#7fb3d5" text-anchor="middle">&#8594; /status &#183; /insights</text>
+
+      <!-- delivery and cost -->
+      <text x="440" y="350" font-family="JetBrains Mono, monospace" font-size="10" fill="#7fb3d5" letter-spacing="1.5" text-anchor="middle">DELIVERY &#183; COST</text>
+      <rect x="20" y="358" width="840" height="66" fill="none" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 4" rx="6"/>
+      <rect x="40" y="369" width="230" height="44" fill="#f4f8fc" stroke="#7fb3d5" stroke-width="1.5" rx="4"/>
+      <text x="155" y="388" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#1a1f2b" text-anchor="middle">GitHub Actions CI/CD</text>
+      <text x="155" y="403" font-family="JetBrains Mono, monospace" font-size="9" fill="#6b7280" text-anchor="middle">short-lived OIDC credentials</text>
+      <line x1="270" y1="391" x2="296" y2="391" stroke="#7fb3d5" stroke-width="1.2" marker-end="url(#arch-arrow)"/>
+      <rect x="300" y="369" width="260" height="44" fill="#eef2f6" stroke="#cbd5e1" rx="4"/>
+      <text x="430" y="388" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#1a1f2b" text-anchor="middle">Terraform &#183; S3 sync</text>
+      <text x="430" y="403" font-family="JetBrains Mono, monospace" font-size="9" fill="#6b7280" text-anchor="middle">infra as code &#183; CloudFront invalidation</text>
+      <rect x="600" y="369" width="240" height="44" fill="#eef2f6" stroke="#cbd5e1" rx="4"/>
+      <text x="720" y="388" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#1a1f2b" text-anchor="middle">AWS Budgets</text>
+      <text x="720" y="403" font-family="JetBrains Mono, monospace" font-size="9" fill="#6b7280" text-anchor="middle">monthly cost alerts &#8594; email</text>
     </symbol>
     <symbol id="diagram-lab" viewBox="0 0 880 420">
+      <!-- Internet -->
+      <text x="440" y="20" font-family="JetBrains Mono, monospace" font-size="10" fill="#6b7280" letter-spacing="1.5" text-anchor="middle">INTERNET</text>
+      <line x1="440" y1="28" x2="440" y2="48" stroke="#7fb3d5" stroke-width="1.5" marker-end="url(#arch-arrow)"/>
 
+      <!-- ISP router -->
+      <rect x="320" y="50" width="240" height="34" fill="#eef2f6" stroke="#cbd5e1" stroke-width="1.5" rx="4"/>
+      <text x="440" y="72" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#1a1f2b" text-anchor="middle">ISP router</text>
+      <line x1="440" y1="84" x2="440" y2="102" stroke="#7fb3d5" stroke-width="1.5" marker-end="url(#arch-arrow)"/>
 
-          <!-- Internet -->
-          <text x="440" y="22" font-family="JetBrains Mono, monospace" font-size="10" fill="#6b7280" letter-spacing="1.5" text-anchor="middle">INTERNET</text>
-          <line x1="440" y1="32" x2="440" y2="62" stroke="#7fb3d5" stroke-width="1.5" marker-end="url(#arch-arrow)"/>
+      <!-- Cloud identity and device management, reached over the internet -->
+      <line x1="640" y1="67" x2="562" y2="67" stroke="#7fb3d5" stroke-width="1.2" stroke-dasharray="4 3"/>
+      <rect x="640" y="40" width="220" height="106" fill="#f4f8fc" stroke="#7fb3d5" stroke-width="1.5" rx="4"/>
+      <text x="750" y="62" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#1a1f2b" text-anchor="middle">Microsoft 365 cloud</text>
+      <text x="750" y="80" font-family="JetBrains Mono, monospace" font-size="9" fill="#6b7280" text-anchor="middle">Entra ID &middot; MFA &middot; SSO</text>
+      <text x="750" y="94" font-family="JetBrains Mono, monospace" font-size="9" fill="#6b7280" text-anchor="middle">conditional access</text>
+      <line x1="656" y1="104" x2="844" y2="104" stroke="#e2e8f0" stroke-width="1"/>
+      <text x="750" y="122" font-family="JetBrains Mono, monospace" font-size="10" fill="#7fb3d5" text-anchor="middle">Intune &middot; Defender</text>
+      <text x="750" y="136" font-family="JetBrains Mono, monospace" font-size="9" fill="#6b7280" text-anchor="middle">config + security policies</text>
 
-          <!-- ISP gateway (stock ISP equipment; no firewall appliance in the path) -->
-          <rect x="280" y="65" width="320" height="46" fill="#eef2f6" stroke="#cbd5e1" stroke-width="1.5" rx="4"/>
-          <text x="440" y="83" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#1a1f2b" text-anchor="middle">ISP router / gateway</text>
-          <text x="440" y="99" font-family="JetBrains Mono, monospace" font-size="10" fill="#6b7280" text-anchor="middle">stock ISP equipment</text>
+      <!-- Firewall -->
+      <rect x="280" y="104" width="320" height="46" fill="#f4f8fc" stroke="#7fb3d5" stroke-width="1.5" rx="4"/>
+      <text x="440" y="123" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#1a1f2b" text-anchor="middle">Palo Alto PA-440 firewall</text>
+      <text x="440" y="140" font-family="JetBrains Mono, monospace" font-size="10" fill="#7fb3d5" text-anchor="middle">security policies &middot; NAT</text>
+      <line x1="440" y1="150" x2="440" y2="168" stroke="#7fb3d5" stroke-width="1.5" marker-end="url(#arch-arrow)"/>
 
-          <line x1="440" y1="111" x2="440" y2="135" stroke="#7fb3d5" stroke-width="1.5" marker-end="url(#arch-arrow)"/>
+      <!-- Switch -->
+      <rect x="250" y="170" width="380" height="62" fill="#f4f8fc" stroke="#7fb3d5" stroke-width="1.5" rx="4"/>
+      <text x="440" y="190" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#1a1f2b" text-anchor="middle">Cisco Catalyst switch</text>
+      <text x="440" y="207" font-family="JetBrains Mono, monospace" font-size="10" fill="#7fb3d5" text-anchor="middle">VLANs &middot; ACLs</text>
+      <text x="440" y="223" font-family="JetBrains Mono, monospace" font-size="9" fill="#6b7280" text-anchor="middle">segmented network &middot; isolated management traffic</text>
 
-          <!-- Cisco switch -->
-          <rect x="280" y="135" width="320" height="44" fill="#f4f8fc" stroke="#7fb3d5" stroke-width="1.5" rx="4"/>
-          <text x="440" y="154" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#1a1f2b" text-anchor="middle">Cisco Catalyst C1000-8T</text>
-          <text x="440" y="170" font-family="JetBrains Mono, monospace" font-size="10" fill="#7fb3d5" text-anchor="middle">VLANs &middot; mgmt / servers</text>
+      <!-- Distribution -->
+      <line x1="440" y1="232" x2="440" y2="248" stroke="#7fb3d5" stroke-width="1.2"/>
+      <line x1="150" y1="248" x2="730" y2="248" stroke="#7fb3d5" stroke-width="1.2"/>
+      <line x1="150" y1="248" x2="150" y2="266" stroke="#7fb3d5" stroke-width="1.2" marker-end="url(#arch-arrow)"/>
+      <line x1="440" y1="248" x2="440" y2="266" stroke="#7fb3d5" stroke-width="1.2" marker-end="url(#arch-arrow)"/>
+      <line x1="730" y1="248" x2="730" y2="266" stroke="#7fb3d5" stroke-width="1.2" marker-end="url(#arch-arrow)"/>
 
-          <!-- Three branch lines down -->
-          <line x1="160" y1="190" x2="160" y2="212" stroke="#7fb3d5" stroke-width="1.2"/>
-          <line x1="160" y1="190" x2="380" y2="182" stroke="#6b7280" stroke-width="1" stroke-dasharray="2 3"/>
-          <line x1="440" y1="182" x2="440" y2="212" stroke="#7fb3d5" stroke-width="1.2"/>
+      <!-- Proxmox host: Windows and Linux VMs, the domain controller among them -->
+      <rect x="40" y="268" width="220" height="144" fill="#eef2f6" stroke="#7fb3d5" stroke-width="1.5" rx="4"/>
+      <text x="150" y="289" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#1a1f2b" text-anchor="middle">Proxmox VE host</text>
+      <text x="150" y="304" font-family="JetBrains Mono, monospace" font-size="9" fill="#6b7280" text-anchor="middle">Dell OptiPlex &middot; Windows + Linux VMs</text>
+      <rect x="56" y="314" width="188" height="66" fill="#f4f8fc" stroke="#cbd5e1" rx="3"/>
+      <text x="150" y="333" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#1a1f2b" text-anchor="middle">Windows Server DC (VM)</text>
+      <text x="150" y="350" font-family="JetBrains Mono, monospace" font-size="9" fill="#6b7280" text-anchor="middle">AD DS &middot; DNS &middot; DHCP</text>
+      <text x="150" y="365" font-family="JetBrains Mono, monospace" font-size="9" fill="#6b7280" text-anchor="middle">users &middot; groups &middot; Group Policy</text>
+      <text x="150" y="398" font-family="JetBrains Mono, monospace" font-size="10" fill="#7fb3d5" text-anchor="middle">Ansible: patching &middot; backups</text>
 
-          <!-- VLAN labels -->
-          <text x="160" y="203" font-family="JetBrains Mono, monospace" font-size="9" fill="#6b7280" text-anchor="middle">vlan 10 &middot; mgmt</text>
-          <text x="440" y="203" font-family="JetBrains Mono, monospace" font-size="9" fill="#6b7280" text-anchor="middle">vlan 20 &middot; servers</text>
+      <!-- Lab client PCs -->
+      <rect x="330" y="268" width="220" height="104" fill="#eef2f6" stroke="#cbd5e1" stroke-width="1.5" rx="4"/>
+      <text x="440" y="289" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#1a1f2b" text-anchor="middle">Lab client PCs</text>
+      <text x="440" y="304" font-family="JetBrains Mono, monospace" font-size="9" fill="#6b7280" text-anchor="middle">Windows &middot; Intune &middot; Defender</text>
+      <line x1="350" y1="316" x2="530" y2="316" stroke="#e2e8f0" stroke-width="1"/>
+      <text x="440" y="337" font-family="JetBrains Mono, monospace" font-size="9" fill="#6b7280" text-anchor="middle">troubleshooting connectivity</text>
+      <text x="440" y="355" font-family="JetBrains Mono, monospace" font-size="10" fill="#7fb3d5" text-anchor="middle">ping &middot; ipconfig &middot; nslookup</text>
 
-          <!-- UniFi AP -->
-          <rect x="60" y="220" width="200" height="150" fill="#eef2f6" stroke="#cbd5e1" rx="4"/>
-          <text x="160" y="242" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#1a1f2b" text-anchor="middle">Ubiquiti UniFi U6+</text>
-          <text x="160" y="258" font-family="JetBrains Mono, monospace" font-size="9" fill="#6b7280" text-anchor="middle">managed wireless &middot; PoE</text>
-          <line x1="80" y1="270" x2="240" y2="270" stroke="#e2e8f0" stroke-width="1"/>
-          <text x="160" y="290" font-family="JetBrains Mono, monospace" font-size="10" fill="#6b7280" text-anchor="middle">Wi-Fi 6 (802.11ax)</text>
-          <text x="160" y="306" font-family="JetBrains Mono, monospace" font-size="10" fill="#6b7280" text-anchor="middle">multi-SSID / VLAN tag</text>
-          <text x="160" y="326" font-family="JetBrains Mono, monospace" font-size="9" fill="#6b7280" text-anchor="middle">UniFi Network</text>
-          <text x="160" y="340" font-family="JetBrains Mono, monospace" font-size="9" fill="#6b7280" text-anchor="middle">controller</text>
+      <!-- UniFi access point -->
+      <rect x="620" y="268" width="220" height="62" fill="#eef2f6" stroke="#cbd5e1" stroke-width="1.5" rx="4"/>
+      <text x="730" y="289" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#1a1f2b" text-anchor="middle">UniFi access point</text>
+      <text x="730" y="306" font-family="JetBrains Mono, monospace" font-size="9" fill="#6b7280" text-anchor="middle">Ubiquiti &middot; wireless</text>
 
-          <!-- Proxmox HA cluster -->
-          <rect x="320" y="220" width="240" height="180" fill="#eef2f6" stroke="#7fb3d5" stroke-width="1.5" rx="4"/>
-          <text x="440" y="242" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#1a1f2b" text-anchor="middle">Proxmox VE HA cluster</text>
-          <text x="440" y="258" font-family="JetBrains Mono, monospace" font-size="9" fill="#6b7280" text-anchor="middle">3 nodes &middot; ZFS &middot; live migration</text>
-          <line x1="340" y1="270" x2="540" y2="270" stroke="#e2e8f0" stroke-width="1"/>
-
-          <rect x="335" y="280" width="105" height="48" fill="#f4f8fc" stroke="#cbd5e1" rx="3"/>
-          <text x="387" y="298" font-family="Inter, sans-serif" font-size="10" font-weight="500" fill="#1a1f2b" text-anchor="middle">OptiPlex Micro</text>
-          <text x="387" y="312" font-family="JetBrains Mono, monospace" font-size="8" fill="#6b7280" text-anchor="middle">node A &middot; vPro/AMT</text>
-          <text x="387" y="322" font-family="JetBrains Mono, monospace" font-size="8" fill="#6b7280" text-anchor="middle">ZFS mirror</text>
-
-          <rect x="445" y="280" width="105" height="48" fill="#f4f8fc" stroke="#cbd5e1" rx="3"/>
-          <text x="497" y="298" font-family="Inter, sans-serif" font-size="10" font-weight="500" fill="#1a1f2b" text-anchor="middle">OptiPlex Micro</text>
-          <text x="497" y="312" font-family="JetBrains Mono, monospace" font-size="8" fill="#6b7280" text-anchor="middle">node B &middot; vPro/AMT</text>
-          <text x="497" y="322" font-family="JetBrains Mono, monospace" font-size="8" fill="#6b7280" text-anchor="middle">ZFS mirror</text>
-
-          <rect x="335" y="334" width="215" height="46" fill="#f4f8fc" stroke="#cbd5e1" rx="3"/>
-          <text x="442" y="352" font-family="Inter, sans-serif" font-size="10" font-weight="500" fill="#1a1f2b" text-anchor="middle">HPE ProLiant MicroServer Gen10 Plus v2</text>
-          <text x="442" y="366" font-family="JetBrains Mono, monospace" font-size="8" fill="#6b7280" text-anchor="middle">node C &middot; iLO out-of-band &middot; ZFS</text>
-
-          <text x="440" y="394" font-family="JetBrains Mono, monospace" font-size="9" fill="#6b7280" text-anchor="middle">AD / DC &middot; k3s VMs &middot; SIEM &middot; self-hosted services</text>
-
-          <!-- UPS bar underneath -->
-          <rect x="280" y="405" width="320" height="14" fill="#f4f8fc" stroke="#7fb3d5" stroke-width="1" rx="3" opacity="0.85"/>
-          <text x="440" y="415" font-family="JetBrains Mono, monospace" font-size="9" fill="#7fb3d5" text-anchor="middle">APC UPS &middot; NUT graceful-shutdown automation</text>
+      <!-- Cabling -->
+      <text x="730" y="362" font-family="JetBrains Mono, monospace" font-size="9" fill="#7fb3d5" text-anchor="middle">Cat6 cabling,</text>
+      <text x="730" y="376" font-family="JetBrains Mono, monospace" font-size="9" fill="#7fb3d5" text-anchor="middle">run by hand</text>
     </symbol>
 </svg>
 
@@ -655,22 +702,23 @@
       <h1>Desi Ramirez.</h1>
     </div>
 
+    <p class="brief">Software engineering graduate with CompTIA Security+, Cisco CCNA, and AWS Solutions Architect certifications. Hands-on experience with Windows Server, Active Directory, and Cisco networking from a home lab, plus AWS, attack-data analysis, and detection rules from personal projects.</p>
+
     <ul class="certs" aria-label="Certifications">
       <li class="cert">
-        <span class="cert-badge"><img src="/badges/aws-saa.png" width="250" height="250" alt="AWS Certified Solutions Architect – Associate"></span>
-        <span class="cert-code">SAA-C03</span>
+        <span class="cert-badge"><img src="/badges/comptia-security-plus.svg" width="250" height="250" alt="CompTIA Security+"></span>
+        <span class="cert-code">SY0-701</span>
       </li>
       <li class="cert cert--ccna">
         <span class="cert-badge"><img src="/badges/ccna.png" width="325" height="200" alt="Cisco Certified Network Associate (CCNA)"></span>
         <span class="cert-code">200-301</span>
       </li>
       <li class="cert">
-        <span class="cert-badge"><img src="/badges/comptia-security-plus.svg" width="250" height="250" alt="CompTIA Security+"></span>
-        <span class="cert-code">SY0-701</span>
+        <span class="cert-badge"><img src="/badges/aws-saa.png" width="250" height="250" alt="AWS Certified Solutions Architect – Associate"></span>
+        <span class="cert-code">SAA-C03</span>
       </li>
     </ul>
 
-    <p class="brief">Software engineering graduate (<strong>B.S., Cal Poly San Luis Obispo, 2022</strong>) focused on networking, cloud and security. Certified in CCNA, AWS <span class="nowrap">Solutions Architect – Associate</span> and CompTIA Security+.</p>
     <p class="location">Riverside, CA</p>
 
     <div class="actions">
@@ -690,23 +738,25 @@
     <article class="item">
       <div class="item-head">
         <h3>SOC Detection Lab</h3>
-        <p class="item-meta">Security · AWS · 2026</p>
+        <p class="item-meta">Personal learning project · May 2026</p>
         <p class="item-links">
           <a href="https://dashboard.dram-soc.org" target="_blank" rel="noopener">Live dashboard ↗</a>
           <a href="https://github.com/dram64/soc-detection-lab-honeypot" target="_blank" rel="noopener">GitHub ↗</a>
         </p>
         <button class="diagram-thumb" type="button" popovertarget="arch-soc">
-          <svg viewBox="0 0 880 320" aria-hidden="true"><use href="#diagram-soc"/></svg>
+          <svg viewBox="0 0 880 420" aria-hidden="true"><use href="#diagram-soc"/></svg>
           <span class="diagram-hint">Architecture · expand</span>
         </button>
       </div>
       <div class="item-body">
-        <p>Edge-to-cloud SSH honeypot. A Cowrie sensor on a Raspberry Pi 5 captured real attacks over a 14-day run, and its logs flowed through a serverless AWS pipeline into a live React dashboard.</p>
+        <p>An SSH honeypot exposed to the internet for 14 days to practice SOC analyst work end to end.</p>
         <ul>
-          <li>36,440 attack sessions from 1,322 IPs in 83 countries, correlated and GeoIP-enriched.</li>
-          <li>Deployed 8 Sigma detection rules in Kibana, mapped to MITRE ATT&amp;CK credential access, persistence and command-and-control.</li>
-          <li>Pipeline built in Terraform: S3 → Python Lambdas → DynamoDB → API Gateway → CloudFront.</li>
-          <li>Every merge gated on 262 tests, secret scanning and Sigma validation, deployed by GitHub Actions over OIDC.</li>
+          <li>Deployed an SSH honeypot (Cowrie, a decoy server that attracts attackers) in Kubernetes on a Raspberry Pi, exposed through an HAProxy cloud proxy so no ports were opened on the home network.</li>
+          <li>Collected and analyzed 231,930 security events across 36,440 attack sessions from 1,322 IP addresses in 83 countries, including brute-force logins, post-login commands, and 16 file uploads saved as SHA-256 hashes.</li>
+          <li>Built a serverless log pipeline on AWS (Lambda, S3, DynamoDB) using Fluent Bit and Python to correlate proxy and honeypot logs, recover real attacker IPs, and map them on a public dashboard.</li>
+          <li>Practiced detection engineering by writing 8 Sigma rules mapped to MITRE ATT&amp;CK and running them in an Elastic SIEM on Docker, then triaged 4,905 alerts and documented 4 investigations.</li>
+          <li>Managed detection rules and infrastructure as code (Sigma, Terraform) with a CI pipeline that validates rules and scans for leaked secrets and misconfigurations (gitleaks, tfsec).</li>
+          <li>Wrote 262 pytest tests and set up CloudWatch alarms with runbooks for pipeline failures.</li>
         </ul>
       </div>
       <div class="diagram-pop" id="arch-soc" popover>
@@ -715,16 +765,16 @@
           <button class="diagram-close" type="button" popovertarget="arch-soc" popovertargetaction="hide" aria-label="Close diagram">&times;</button>
         </div>
         <div class="diagram-pop-body">
-          <svg viewBox="0 0 880 320" role="img" aria-label="SOC Detection Lab architecture diagram"><use href="#diagram-soc"/></svg>
+          <svg viewBox="0 0 880 420" role="img" aria-label="SOC Detection Lab architecture diagram"><use href="#diagram-soc"/></svg>
         </div>
-        <p class="diagram-caption">As deployed for the May 6–21, 2026 run: a Raspberry Pi 5 running Cowrie as a k3s pod, reached through HAProxy on a DigitalOcean droplet over an autossh reverse tunnel (both edge hosts since decommissioned). fluent-bit ships logs to S3, then Lambda ingest (timestamp-window correlation and MaxMind GeoLite2) → DynamoDB → aggregator → API Gateway HTTP API → React dashboard on CloudFront behind Cloudflare.</p>
+        <p class="diagram-caption">As deployed for the May 6–21, 2026 run: a Raspberry Pi 5 running Cowrie, reached through HAProxy on a DigitalOcean droplet over an autossh reverse tunnel (both edge hosts since decommissioned). fluent-bit ships logs to S3, then Lambda ingest (timestamp-window correlation and MaxMind GeoLite2) → DynamoDB → aggregator → API Gateway HTTP API → React dashboard on CloudFront behind Cloudflare. CloudWatch alarms with runbooks watched the pipeline, and CI ran 262 pytest tests, Sigma validation, gitleaks and tfsec. After the run, the archived events were replayed into an Elastic SIEM (Elasticsearch and Kibana on Docker), where the 8 Sigma rules raised 4,905 alerts, triaged into 4 written investigations.</p>
       </div>
     </article>
 
     <article class="item">
       <div class="item-head">
         <h3>Tokyo Zero</h3>
-        <p class="item-meta">Founder · since 2022 · $100K+ revenue</p>
+        <p class="item-meta">Founder · Sep 2022 – Aug 2026 · $100K+ revenue</p>
         <p class="item-links">
           <a href="https://desiramirez.com/tokyo-zero/" target="_blank" rel="noopener">Case study ↗</a>
           <a href="https://desiramirez.com/tokyo-zero/work/" target="_blank" rel="noopener">Storefronts ↗</a>
@@ -743,17 +793,19 @@
           <span class="diagram-hint">Design work · expand</span>
         </button>
         <button class="diagram-thumb" type="button" popovertarget="arch-showcase">
-          <svg viewBox="0 0 880 340" aria-hidden="true"><use href="#diagram-showcase"/></svg>
+          <svg viewBox="0 0 880 430" aria-hidden="true"><use href="#diagram-showcase"/></svg>
           <span class="diagram-hint">Site architecture · expand</span>
         </button>
       </div>
       <div class="item-body">
-        <p>My anime-inspired streetwear and merchandise brand, and my career before IT. I founded it in 2022 and ran it end to end, growing it past <strong>$100K in revenue</strong> with a repeat customer base, selling at conventions and online.</p>
+        <p>The independent merchandise brand I founded and ran from September 2022 to August 2026, with <strong>$100K+ in revenue</strong> over 3+ years, mostly from in-person events.</p>
         <ul>
-          <li>Designed the brand from the ground up: art direction and product design for 30+ products (prints, die-cut stickers, deskmats, tapestries, flags, totes and lanyards), the visual identity and three themed storefronts.</li>
-          <li>Directed a small remote team and independent artists through brief, review and quality control on every release; shot the product photography and ran social media, drawing 100K+ engagements.</li>
-          <li>Rebuilt the brand’s portfolio as a case study on a multi-region AWS stack in Terraform, with CloudFront failover to an S3 replica in a second region.</li>
-          <li>Hourly canary and a nightly digest Lambda behind live <a href="https://desiramirez.com/tokyo-zero/status/" target="_blank" rel="noopener">/status</a> and <a href="https://desiramirez.com/tokyo-zero/insights/" target="_blank" rel="noopener">/insights</a> pages; the contact form runs on API Gateway, Lambda and SES, deployed by GitHub Actions over OIDC.</li>
+          <li>Managed the brand’s website, online store, and Microsoft 365, handling the technical side of the business.</li>
+          <li>Developed the online store in React and TypeScript on the Shopify Storefront API, with checkout on Shopify’s hosted, PCI-compliant payment page so card data never reached the brand’s servers.</li>
+          <li>Deployed the brand website on AWS with Terraform (infrastructure as code), serving it from private S3 storage through CloudFront over HTTPS with multi-region failover.</li>
+          <li>Built a CI/CD pipeline in GitHub Actions that deploys with short-lived OIDC credentials.</li>
+          <li>Built a serverless contact form with API Gateway, Lambda, SES, scoped IAM permissions, and DynamoDB logging.</li>
+          <li>Configured monitoring, log analysis, and cost alerts with CloudWatch, Athena, and AWS Budgets.</li>
         </ul>
       </div>
       <div class="diagram-pop" id="tz-gallery" popover>
@@ -781,28 +833,30 @@
           <button class="diagram-close" type="button" popovertarget="arch-showcase" popovertargetaction="hide" aria-label="Close diagram">&times;</button>
         </div>
         <div class="diagram-pop-body">
-          <svg viewBox="0 0 880 340" role="img" aria-label="Tokyo Zero case study site architecture diagram"><use href="#diagram-showcase"/></svg>
+          <svg viewBox="0 0 880 430" role="img" aria-label="Tokyo Zero case study site architecture diagram"><use href="#diagram-showcase"/></svg>
         </div>
-        <p class="diagram-caption">Cloudflare DNS → CloudFront (OAC, security headers, URL-rewrite function) → S3 in us-west-2, replicated to a DR bucket in us-east-1; the origin group fails over to DR on 5xx or timeout with no DNS change. The contact form posts to API Gateway → Node 20 Lambda → DynamoDB audit and SES. An hourly Synthetics canary watches three pages, and a nightly EventBridge job runs the digest Lambda (Athena over CloudFront logs) that publishes /status and /insights.</p>
+        <p class="diagram-caption">Cloudflare DNS → CloudFront (OAC, security headers, URL-rewrite function) → S3 in us-west-2, replicated to a DR bucket in us-east-1; the origin group fails over to DR on 5xx or timeout with no DNS change. The contact form posts to API Gateway → Node 20 Lambda (scoped IAM role) → DynamoDB audit log and SES. An hourly Synthetics canary watches three pages, and a nightly EventBridge job runs the digest Lambda (Athena over CloudFront logs) that publishes /status and /insights. All of it is defined in Terraform and deployed by GitHub Actions with short-lived OIDC credentials; AWS Budgets sends monthly cost alerts.</p>
       </div>
     </article>
 
     <article class="item">
       <div class="item-head">
         <h3>Homelab</h3>
-        <p class="item-meta">Networking · Systems</p>
+        <p class="item-meta">Systems · Networking · Ongoing</p>
         <button class="diagram-thumb" type="button" popovertarget="arch-lab">
           <svg viewBox="0 0 880 420" aria-hidden="true"><use href="#diagram-lab"/></svg>
           <span class="diagram-hint">Network topology · expand</span>
         </button>
       </div>
       <div class="item-body">
-        <p>Three-node Proxmox cluster on a VLAN-segmented Cisco network, built to practice enterprise networking, identity and security operations hands-on.</p>
+        <p>Self-built lab for hands-on CCNA practice and Windows and Linux system administration.</p>
         <ul>
-          <li>Cisco Catalyst C1000-8T: VLANs, trunking, inter-VLAN routing and ACLs; Ubiquiti UniFi for managed wireless.</li>
-          <li>Windows Server Active Directory with Group Policy, DNS and DHCP, hybrid-joined to Entra ID with Intune.</li>
-          <li>Proxmox VE HA with ZFS replication, live migration and out-of-band management over HPE iLO and Intel vPro/AMT.</li>
-          <li>Ansible patching, scheduled backups and UPS-backed shutdown via NUT.</li>
+          <li>Configure VLANs and ACLs on a Cisco Catalyst switch to segment the network and isolate management traffic.</li>
+          <li>Administer a Windows Server Active Directory domain with DNS, DHCP, users, groups, and Group Policy.</li>
+          <li>Manage identity and access in Entra ID and Microsoft 365 with MFA, SSO, and conditional access policies.</li>
+          <li>Manage devices in Intune with configuration and security policies, plus Microsoft Defender endpoint protection.</li>
+          <li>Automate patching and backups with Ansible for Windows and Linux VMs running on Proxmox.</li>
+          <li>Troubleshoot connectivity with ping, ipconfig, and nslookup while practicing subnetting for the CCNA.</li>
         </ul>
       </div>
       <div class="diagram-pop" id="arch-lab" popover>
@@ -813,7 +867,7 @@
         <div class="diagram-pop-body">
           <svg viewBox="0 0 880 420" role="img" aria-label="Homelab network topology diagram"><use href="#diagram-lab"/></svg>
         </div>
-        <p class="diagram-caption">Internet → ISP gateway → Cisco Catalyst C1000-8T (VLAN segmentation: management and servers) → UniFi U6+ wireless and a three-node Proxmox HA cluster (2× Dell OptiPlex Micro and an HPE MicroServer Gen10 Plus v2) with ZFS replication, live migration and out-of-band management over HPE iLO and Intel vPro/AMT. An APC UPS with NUT handles graceful shutdown for the whole rack.</p>
+        <p class="diagram-caption">Internet → ISP router → Palo Alto PA-440 firewall (security policies and NAT) → Cisco Catalyst switch (VLANs and ACLs that segment the network and isolate management traffic) → a Proxmox host (Dell OptiPlex) running Windows and Linux VMs, including the Windows Server domain controller (AD, DNS, DHCP, Group Policy), patched and backed up with Ansible; the lab client PCs; and a UniFi access point. Identity and devices are managed in the Microsoft 365 cloud: Entra ID with MFA, SSO and conditional access, and Intune with Microsoft Defender. Cabled with Cat6.</p>
       </div>
     </article>
     </div>
@@ -828,26 +882,32 @@
     <div class="items">
     <article class="item">
       <div class="item-head">
-        <h3>Graphic Specialist</h3>
-        <p class="item-meta">Soboba Casino Resort<br>Feb 2025 – Mar 2026</p>
+        <h3>Frontend Developer</h3>
+        <p class="item-meta">Puldy Resiliency Partners<br>Sep 2021 – Jun 2022</p>
       </div>
       <div class="item-body">
+        <p>Three-person engineering team building a crisis-management app that client organizations used to coordinate incidents.</p>
         <ul>
-          <li>Produced time-sensitive print and digital design for teams across the property through a deadline-driven Asana ticket queue: intake, prioritization and delivery.</li>
-          <li>Maintained the resort’s public website.</li>
+          <li>Developed responsive front-end features in React, Vue, and TypeScript for the cross-platform app.</li>
+          <li>Implemented login, role-based access control (RBAC), and multi-factor authentication (MFA) flows, working with the backend developer to enforce least-privilege access by user role.</li>
+          <li>Integrated REST APIs and troubleshot UI and integration issues using browser developer tools.</li>
+          <li>Performed code reviews and QA testing on new features before release.</li>
+          <li>Tracked tasks and defects in Jira within an Agile/Scrum process, including sprint planning and daily standups.</li>
         </ul>
       </div>
     </article>
 
     <article class="item">
       <div class="item-head">
-        <h3>Frontend Developer</h3>
-        <p class="item-meta">Puldy Resiliency Partners<br>Sep 2021 – Jun 2022</p>
+        <h3>Graphic Specialist</h3>
+        <p class="item-meta">Soboba Casino Resort<br>Feb 2025 – Mar 2026</p>
       </div>
       <div class="item-body">
+        <p>In-house design role at a 24/7 casino resort, supporting marketing, hospitality, and executive teams.</p>
         <ul>
-          <li>Built the frontend and cross-platform app (React, Vue, TypeScript) on backend REST APIs, in a three-person Agile/Scrum team with Jira sprints and code reviews.</li>
-          <li>Tested and debugged features across the front end and API integration, validating fixes with QA before release.</li>
+          <li>Managed a deadline-driven Asana request queue for print and digital design work, prioritizing requests from multiple departments and coordinating with outside print vendors.</li>
+          <li>Maintained the resort’s public website, publishing updates for marketing, hospitality, and dining teams.</li>
+          <li>Held a tribal gaming license for the role.</li>
         </ul>
       </div>
     </article>
@@ -855,7 +915,12 @@
     <article class="item">
       <div class="item-head">
         <h3>B.S. Software Engineering</h3>
-        <p class="item-meta">Cal Poly San Luis Obispo · 2022</p>
+        <p class="item-meta">California Polytechnic State University, San Luis Obispo</p>
+      </div>
+      <div class="item-body">
+        <ul>
+          <li>Member, White Hat (student cybersecurity club)</li>
+        </ul>
       </div>
     </article>
     </div>
@@ -868,24 +933,28 @@
     <h2>Skills</h2>
     <dl class="skills">
       <div>
-        <dt>Networking</dt>
-        <dd>TCP/IP, subnetting, VLANs and inter-VLAN routing, ACLs, NAT, VPN, DNS, DHCP · Cisco Catalyst, Ubiquiti UniFi</dd>
-      </div>
-      <div>
-        <dt>Cloud</dt>
-        <dd>AWS (IAM, VPC, S3, Lambda, DynamoDB, API Gateway, CloudFront, CloudWatch) · Terraform · Cloudflare</dd>
-      </div>
-      <div>
         <dt>Security</dt>
-        <dd>Wazuh SIEM, Elastic Stack, Sigma rules and MITRE ATT&amp;CK, log analysis, packet capture, firewall policy, least-privilege IAM</dd>
+        <dd>MITRE ATT&amp;CK, Sigma, detection engineering, alert triage, incident response, log analysis, IOCs, NIST Cybersecurity Framework, OWASP Top 10, IAM</dd>
       </div>
       <div>
-        <dt>Systems &amp; support</dt>
-        <dd>Windows Server AD, Group Policy, Entra ID and Intune, Microsoft 365, Proxmox VE, Windows / macOS / Linux support, hardware troubleshooting, ticketing</dd>
+        <dt>Security tools</dt>
+        <dd>Elastic SIEM (Elasticsearch, Kibana), Splunk, Wireshark, Nmap, Burp Suite, Kali Linux</dd>
       </div>
       <div>
-        <dt>Automation &amp; code</dt>
-        <dd>Python, Bash, PowerShell, SQL · GitHub Actions CI/CD, Ansible, Docker, Kubernetes (k3s) · React, TypeScript</dd>
+        <dt>Networking</dt>
+        <dd>Cisco IOS, routing and switching, LAN/WAN, TCP/IP, VLANs, ACLs, firewalls, subnetting, DNS, DHCP, VPN, Wi-Fi, OSPF, STP, IPv6, NAT</dd>
+      </div>
+      <div>
+        <dt>Systems</dt>
+        <dd>Windows Server, Windows 10/11, Linux, macOS, Active Directory, Group Policy, Entra ID (Azure AD), Microsoft 365 (Office 365), Intune, SharePoint, Microsoft Defender, patch management, backup and recovery</dd>
+      </div>
+      <div>
+        <dt>Cloud &amp; DevOps</dt>
+        <dd>AWS (Lambda, S3, DynamoDB, API Gateway, CloudFront, Athena, CloudWatch), Terraform, CI/CD, GitHub Actions, Docker, Kubernetes, Ansible, Proxmox, HAProxy, Cloudflare, Fluent Bit, gitleaks, tfsec, Git</dd>
+      </div>
+      <div>
+        <dt>Languages</dt>
+        <dd>Python, PowerShell, Bash, SQL, TypeScript, JavaScript, C#, C++, React, Vue, YAML</dd>
       </div>
     </dl>
   </div>
@@ -895,7 +964,7 @@
 <section id="contact" class="block">
   <div class="wrap">
     <h2>Contact</h2>
-    <p class="contact-lead">Open to roles in networking, cloud and security. Email is the fastest way to reach me.</p>
+    <p class="contact-lead">Open to roles in IT support, systems administration, networking and security. Email is the fastest way to reach me.</p>
     <ul class="contact-list">
       <li><span>Email</span><a href="mailto:desiramirez62200@gmail.com">desiramirez62200@gmail.com</a></li>
       <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/desi-ramirez" target="_blank" rel="noopener">linkedin.com/in/desi-ramirez</a></li>
