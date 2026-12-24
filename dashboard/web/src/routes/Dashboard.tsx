@@ -6,32 +6,22 @@ import { TimelineChart } from '../components/TimelineChart/TimelineChart';
 import { TopPasswordsChart } from '../components/TopPasswordsChart/TopPasswordsChart';
 import { TopUsernamesChart } from '../components/TopUsernamesChart/TopUsernamesChart';
 
+/**
+ * The collection run is over, so the headline status says that. The API is
+ * still deployed; its health is a secondary note, not a claim of live capture.
+ */
 function StatusPill() {
   const health = useHealth();
-  let label: string;
-  let cls: string;
-  if (health.isPending) {
-    label = 'LOADING';
-    cls = 'text-fg-muted';
-  } else if (health.isError) {
-    label = 'ERROR';
-    cls = 'text-danger';
-  } else {
-    label = 'ONLINE';
-    cls = 'text-ok';
-  }
+  let api: string;
+  if (health.isPending) api = 'API checking';
+  else if (health.isError) api = 'API offline';
+  else api = `API online · ${health.data.version.slice(0, 7)}`;
   return (
     <div className="flex items-baseline gap-3">
-      <span
-        className={`font-mono text-xs font-bold uppercase tracking-widest ${cls}`}
-      >
-        [ {label} ]
+      <span className="font-mono text-xs font-bold uppercase tracking-widest text-fg-muted">
+        [ Run complete ]
       </span>
-      {health.data?.version ? (
-        <span className="font-mono text-xs text-fg-subtle">
-          {health.data.version.slice(0, 7)}
-        </span>
-      ) : null}
+      <span className="font-mono text-xs text-fg-subtle">{api}</span>
     </div>
   );
 }
