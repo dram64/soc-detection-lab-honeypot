@@ -1,6 +1,6 @@
 # Phase 10 — Pi cutover (Fallback A) — log
 
-**Outcome:** real attacker traffic is flowing end-to-end. Cowrie on the Pi → autossh reverse-tunnel through HAProxy on the DigitalOcean droplet → fluent-bit (both edges) → S3 → ingest Lambda with bidirectional timestamp correlation + MaxMind GeoIP → DynamoDB → API → live dashboard. Verified against test session `ddc63aaac987` (my own connection, address replaced with `203.0.113.1`) **after** seven hotfixes discovered during live verification.
+**Outcome:** real SSH traffic is flowing end-to-end. Cowrie on the Pi → autossh reverse-tunnel through HAProxy on the DigitalOcean droplet → fluent-bit (both edges) → S3 → ingest Lambda with bidirectional timestamp correlation + MaxMind GeoIP → DynamoDB → API → live dashboard. Verified against test session `ddc63aaac987` (my own connection, address replaced with `203.0.113.1`) **after** seven hotfixes discovered during live verification.
 
 ## Architecture decided (pre-apply)
 
