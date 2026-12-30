@@ -3,11 +3,11 @@
 # a real credential.
 
 # elastic/.env.example: placeholder text "replace-with-64-hex-chars", not a key.
-:elastic/.env.example:generic-api-key:6
+16537992ac87d1773585571388752985763dc266:elastic/.env.example:generic-api-key:6
 
 # elastic/docker-compose.yml: `curl -u "elastic:$${ELASTIC_PASSWORD}"`, an
 # environment-variable reference resolved from the gitignored elastic/.env at
 # runtime. No credential value is in the file.
-:elastic/docker-compose.yml:curl-auth-user:28
-:elastic/docker-compose.yml:curl-auth-user:31
-:elastic/docker-compose.yml:curl-auth-user:60
+16537992ac87d1773585571388752985763dc266:elastic/docker-compose.yml:curl-auth-user:28
+16537992ac87d1773585571388752985763dc266:elastic/docker-compose.yml:curl-auth-user:31
+16537992ac87d1773585571388752985763dc266:elastic/docker-compose.yml:curl-auth-user:60
