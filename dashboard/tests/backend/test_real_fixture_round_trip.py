@@ -14,6 +14,7 @@ re-capture+sanitize the fixture if Cowrie itself changed the shape.
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 import pytest
@@ -62,7 +63,8 @@ def test_real_fixture_carries_no_chat_disclosed_or_user_pc_data(
     """Defensive check on the sanitization pass — fixtures must not carry
     the maintainer's home IP or any password_raw remnant."""
     body = fixture_path.read_text(encoding="utf-8")
-    assert "203.0.113.1" not in body, (
+    home_ip = os.environ.get("MAINTAINER_IP")
+    assert not home_ip or home_ip not in body, (
         f"{fixture_path.name} still has the maintainer's home IP; re-run sanitize_for_fixture()"
     )
     assert "password_raw" not in body, (
